@@ -1,6 +1,7 @@
 """Shared schema, paths and reproducibility settings."""
 from pathlib import Path
 import tomllib
+import os
 
 ROOT = Path(__file__).resolve().parents[2]
 with (ROOT / "configs/default.toml").open("rb") as stream:
@@ -15,6 +16,8 @@ LABELS = ["Elevation", "Slope angle", "SAGA wetness index", "Mean annual rainfal
           "MODIS enhanced vegetation index"]
 UNITS = ["m", "degrees", "dimensionless", "mm/year", "°C", "°C", "°C", "kPa", "dimensionless"]
 PROCESSED = ROOT / "data/processed"
-REPORTS = ROOT / "reports"
-MODELS = ROOT / "models"
+# Isolate reproduction runs from the published frozen experiment.
+OUTPUT_ROOT = ROOT / os.environ.get("PEDON_OUTPUT_DIR", ".")
+REPORTS = OUTPUT_ROOT / "reports"
+MODELS = OUTPUT_ROOT / "models"
 

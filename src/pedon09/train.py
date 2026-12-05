@@ -58,8 +58,8 @@ def train(stage: str) -> None:
     frame = load_split("calibration")  # Deliberately no evaluation-table reader here.
     folds = validation_folds(frame)
     y = frame[TARGET]
-    REPORTS.mkdir(exist_ok=True)
-    MODELS.mkdir(exist_ok=True)
+    REPORTS.mkdir(parents=True, exist_ok=True)
+    MODELS.mkdir(parents=True, exist_ok=True)
     configure_tracking()
     dataset_hash = checksum(PROCESSED / "calibration.csv")
     code_hash = checksum(ROOT / "src/pedon09/train.py")

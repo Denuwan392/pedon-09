@@ -55,6 +55,7 @@ def main() -> None:
             raise RuntimeError(f"Changed finalist artifact: {name}")
     style()
     configure_tracking()
+    (REPORTS / "tables").mkdir(parents=True, exist_ok=True)
     evaluation = load_split("evaluation")  # First independent target access for model assessment.
     y = evaluation[TARGET].to_numpy()
     rows, all_predictions = [], []
