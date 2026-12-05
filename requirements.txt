@@ -1,0 +1,13 @@
+# CPU-compatible dependencies for Python 3.11.
+numpy==1.26.4
+pandas==2.2.3
+scipy==1.15.2
+scikit-learn==1.6.1
+# InterpretML's core package includes EBM and native explanations.
+interpret-core==0.6.10
+mlflow==2.22.0
+matplotlib==3.10.1
+plotly==6.0.1
+joblib==1.4.2
+streamlit==1.45.1
+pytest==8.3.5

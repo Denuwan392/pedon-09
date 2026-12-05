@@ -1,0 +1,16 @@
+[project]
+name = "PEDON-09"
+random_seed = 42
+
+# Paths are relative to the repository root.
+[paths]
+raw_data = "data/raw"
+processed_data = "data/processed"
+models = "models"
+figures = "reports/figures"
+
+[dataset]
+doi = "10.17632/dnw2v82r8y.3"
+source_url = "https://data.mendeley.com/datasets/dnw2v82r8y/3"
+# Columns, units, counts and split filenames await source verification in Phase 02.
+schema_verified = false
