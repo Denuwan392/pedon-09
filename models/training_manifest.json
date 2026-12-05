@@ -1,0 +1,97 @@
+{
+  "models": {
+    "dummy": {
+      "run_id": "f255edcf3bf3424d835eb3be8d7c2ff6",
+      "parameters": {
+        "constant": null,
+        "quantile": null,
+        "strategy": "mean"
+      },
+      "features": [
+        "DEM_N",
+        "Slope_d_N",
+        "SAGA_WI_N",
+        "Rainfal_N",
+        "Temp_N",
+        "Temp_Min_N",
+        "Temp_Max_N",
+        "VPD_N",
+        "Modis_N"
+      ],
+      "fit_seconds": 0.002613249991554767,
+      "sha256": "e182258343e782423aff264efe55c20f82ea51d8fef48e6b9f2501a8bc164be4",
+      "artifact_bytes": 1485
+    },
+    "linear": {
+      "run_id": "524cda03f4c2460aa2e80cbb6bf49cae",
+      "parameters": {
+        "copy_X": true,
+        "fit_intercept": true,
+        "n_jobs": null,
+        "positive": false
+      },
+      "features": [
+        "DEM_N",
+        "Slope_d_N",
+        "SAGA_WI_N",
+        "Rainfal_N",
+        "Temp_N",
+        "Temp_Min_N",
+        "Temp_Max_N",
+        "VPD_N",
+        "Modis_N"
+      ],
+      "fit_seconds": 0.0034520409972174093,
+      "sha256": "5bb32b7791df42ea273542dfce79bd76c676d55d174b0d8073e8e43a5ea9de6b",
+      "artifact_bytes": 2109
+    },
+    "random_forest": {
+      "run_id": "4b43679a098a44e6b0946a9c7ebb1fca",
+      "parameters": {
+        "bootstrap": true,
+        "ccp_alpha": 0.0,
+        "criterion": "squared_error",
+        "max_depth": null,
+        "max_features": 1.0,
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 2,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 300,
+        "n_jobs": 2,
+        "oob_score": false,
+        "random_state": 42,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "features": [
+        "DEM_N",
+        "Slope_d_N",
+        "SAGA_WI_N",
+        "Rainfal_N",
+        "Temp_N",
+        "Temp_Min_N",
+        "Temp_Max_N",
+        "VPD_N",
+        "Modis_N"
+      ],
+      "fit_seconds": 0.6165169580053771,
+      "sha256": "32219ad96b01a75b71a60d02cb4d4ff06f0fb84b9a1de6f0f29b28e355a471c7",
+      "artifact_bytes": 3200509
+    }
+  },
+  "dataset_sha256": "ba3f409828c425639e654b9a135393bdce499419b174254ab814672f05fb65fb",
+  "git_commit": "3add3d16962cb4f09c568a81847190d8ca557cd3",
+  "training_code_sha256": "16ce0918e3bfa6f76740904197d6d1bf7f1b4031f821c53a93326044934b7425",
+  "random_seed": 42,
+  "versions": {
+    "scikit-learn": "1.6.1",
+    "interpret-core": "0.6.10",
+    "numpy": "1.26.4",
+    "pandas": "2.2.3",
+    "joblib": "1.4.2"
+  }
+}
