@@ -200,7 +200,7 @@ else:
     st.latex(r"\hat{y}(x)=\beta_0+\sum_j f_j(x_j)+\sum_{(j,k)\in S}f_{jk}(x_j,x_k)")
     st.write("EBM combines binned feature functions, gradient boosting and bagging. Small trees learn nonlinear associations; selected pairwise terms represent additional joint patterns. The regression link is identity, so contributions add directly to carbon concentration.")
     st.write("Workflow: validate source → preserve split → calibration EDA → grouped CV → freeze selection → independent evaluation → save artifacts → inference and native explanations. Local MLflow tracks configurations, data hashes, metrics and artifacts. The application never retrains on startup.")
-    st.json(document("reports/ebm_interactions_3_parameters.json"), expanded=False)
+    st.json(document(f"reports/{selection['selected_ebm']}_parameters.json"), expanded=False)
     st.markdown("""
 Limitations: 99 evaluation sites; correlated covariates; uncertain coordinate CRS;
 unmeasured management and soil properties; historical covariates; sparse high-carbon
