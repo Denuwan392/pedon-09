@@ -1,0 +1,7 @@
+{
+  "calibration_rows_checked": 888,
+  "absolute_tolerance": 1e-10,
+  "max_absolute_reconstruction_error": 2.6645352591003757e-15,
+  "selected_ebm": "ebm_interactions_3",
+  "association_not_causation": true
+}

@@ -1,0 +1,69 @@
+{
+  "sample_id": "SL-0001",
+  "prediction": 3.1876475663832786,
+  "intercept": 2.413153153153153,
+  "reconstructed": 3.187647566383279,
+  "contributions": [
+    {
+      "term": "DEM_N",
+      "contribution": 0.5508390355450092,
+      "kind": "feature"
+    },
+    {
+      "term": "Slope_d_N",
+      "contribution": -0.004281918483492537,
+      "kind": "feature"
+    },
+    {
+      "term": "SAGA_WI_N",
+      "contribution": 0.16131027420058844,
+      "kind": "feature"
+    },
+    {
+      "term": "Rainfal_N",
+      "contribution": -0.3425398207513334,
+      "kind": "feature"
+    },
+    {
+      "term": "Temp_N",
+      "contribution": -0.2747819461025164,
+      "kind": "feature"
+    },
+    {
+      "term": "Temp_Min_N",
+      "contribution": 0.3470774783915964,
+      "kind": "feature"
+    },
+    {
+      "term": "Temp_Max_N",
+      "contribution": 0.019859680091049624,
+      "kind": "feature"
+    },
+    {
+      "term": "VPD_N",
+      "contribution": 0.06565118826353207,
+      "kind": "feature"
+    },
+    {
+      "term": "Modis_N",
+      "contribution": -0.036809092635189944,
+      "kind": "feature"
+    },
+    {
+      "term": "DEM_N & Temp_N",
+      "contribution": -0.05405571336006999,
+      "kind": "interaction"
+    },
+    {
+      "term": "Rainfal_N & Temp_Min_N",
+      "contribution": 0.18313456692155192,
+      "kind": "interaction"
+    },
+    {
+      "term": "Rainfal_N & VPD_N",
+      "contribution": 0.15909068114940036,
+      "kind": "interaction"
+    }
+  ],
+  "warnings": []
+}

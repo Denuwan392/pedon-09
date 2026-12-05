@@ -1,0 +1,13 @@
+term,importance,kind
+DEM_N,0.30358157774401084,feature
+Slope_d_N,0.05397016700458935,feature
+SAGA_WI_N,0.09949910678618554,feature
+Rainfal_N,0.47469306375406034,feature
+Temp_N,0.23426605904193917,feature
+Temp_Min_N,0.1428347240196474,feature
+Temp_Max_N,0.23775804188110053,feature
+VPD_N,0.10823691972559675,feature
+Modis_N,0.1245385709459258,feature
+DEM_N & Temp_N,0.1189810245646538,interaction
+Rainfal_N & Temp_Min_N,0.0745135505028444,interaction
+Rainfal_N & VPD_N,0.0856867811096431,interaction
