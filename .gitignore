@@ -23,6 +23,6 @@ mlartifacts/
 !/data/raw/.gitkeep
 !/data/raw/Mapping_SC_dataset_20210911.xlsx
 !/data/raw/*.R
-/models/*.joblib
 /submission/*.zip
 /tmp/
+/reproduction/
