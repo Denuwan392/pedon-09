@@ -1,0 +1,75 @@
+{
+  "selected_ebm": "ebm_interactions_3",
+  "best_comparator_by_cv": "ebm_interactions_3",
+  "finalists": [
+    "dummy",
+    "linear",
+    "random_forest",
+    "ebm_initial",
+    "ebm_additive_1",
+    "ebm_interactions_3"
+  ],
+  "criterion": "Lowest mean coordinate-block CV RMSE; MAE breaks ties",
+  "dataset_sha256": "ba3f409828c425639e654b9a135393bdce499419b174254ab814672f05fb65fb",
+  "evaluation_used_for_selection": false,
+  "selected_model_sha256": "31b939c58bb31f2fe5b60429d16c592c5f1b12eb6c417cf06d729d9d4598bb51",
+  "input_bounds": {
+    "DEM_N": {
+      "min": 2.0,
+      "max": 1260.0,
+      "median": 48.0
+    },
+    "Slope_d_N": {
+      "min": 0.0,
+      "max": 26.9526005,
+      "median": 0.933724
+    },
+    "SAGA_WI_N": {
+      "min": 4.6613202,
+      "max": 22.0734005,
+      "median": 14.1187997
+    },
+    "Rainfal_N": {
+      "min": 914.9609985,
+      "max": 4540.390137,
+      "median": 1603.14502
+    },
+    "Temp_N": {
+      "min": 20.0203991,
+      "max": 28.4960995,
+      "median": 27.47605035
+    },
+    "Temp_Min_N": {
+      "min": 16.2110996,
+      "max": 25.4048004,
+      "median": 23.80650045
+    },
+    "Temp_Max_N": {
+      "min": 23.8358994,
+      "max": 32.3841019,
+      "median": 31.1712503
+    },
+    "VPD_N": {
+      "min": 1.82468,
+      "max": 2.94855,
+      "median": 2.7485551
+    },
+    "Modis_N": {
+      "min": 0.151286,
+      "max": 0.573909,
+      "median": 0.42435049999999996
+    }
+  },
+  "features": [
+    "DEM_N",
+    "Slope_d_N",
+    "SAGA_WI_N",
+    "Rainfal_N",
+    "Temp_N",
+    "Temp_Min_N",
+    "Temp_Max_N",
+    "VPD_N",
+    "Modis_N"
+  ],
+  "note": "Research app deploys the selected EBM for native explanations even if a comparator wins."
+}
