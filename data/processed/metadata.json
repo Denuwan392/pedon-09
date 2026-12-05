@@ -1,0 +1,64 @@
+{
+  "doi": "10.17632/dnw2v82r8y.3",
+  "license": "CC-BY-4.0",
+  "source_sha256": "bbc067e9356316cccd03e6c56dfe4b07b0e6a6b086027590da54877e07c9ea57",
+  "source_file": "Mapping_SC_dataset_20210911.xlsx",
+  "sheet": "Mappling_SC_dataset_20210911",
+  "counts": {
+    "calibration": 888,
+    "evaluation": 99
+  },
+  "features": [
+    "DEM_N",
+    "Slope_d_N",
+    "SAGA_WI_N",
+    "Rainfal_N",
+    "Temp_N",
+    "Temp_Min_N",
+    "Temp_Max_N",
+    "VPD_N",
+    "Modis_N"
+  ],
+  "target": "TC1",
+  "coordinate_crs": null,
+  "raw_status_counts": {
+    "Cal": 787,
+    "Addi": 100,
+    "Val": 82,
+    "val": 17,
+    "Cal ": 1
+  },
+  "missing_counts": {
+    "sample_id": 0,
+    "Zone": 0,
+    "X": 0,
+    "Y": 0,
+    "Sample_status": 0,
+    "TC1": 0,
+    "DEM_N": 0,
+    "Slope_d_N": 0,
+    "SAGA_WI_N": 0,
+    "Rainfal_N": 0,
+    "Temp_N": 0,
+    "Temp_Min_N": 0,
+    "Temp_Max_N": 0,
+    "VPD_N": 0,
+    "Modis_N": 0,
+    "pH": 0,
+    "source_excel_row": 0,
+    "split": 0
+  },
+  "exact_duplicate_rows": 0,
+  "duplicate_coordinate_rows": 1,
+  "cross_partition_coordinate_overlap": 0,
+  "processed_sha256": {
+    "calibration": "ba3f409828c425639e654b9a135393bdce499419b174254ab814672f05fb65fb",
+    "evaluation": "302e6fa26515f229587adeac24e235997a94231315f86368df0df03d7f4e01b7"
+  },
+  "decisions": [
+    "No observations removed or targets transformed",
+    "Covariates already in workbook; no raster extraction",
+    "Keep distinct observations sharing coordinates; group together during CV",
+    "No pH, coordinates, zone or identifiers used as predictors"
+  ]
+}

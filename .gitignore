@@ -21,9 +21,8 @@ mlartifacts/
 /Raw dataset*/
 /data/raw/*
 !/data/raw/.gitkeep
-/data/processed/*
-!/data/processed/.gitkeep
-/models/*
-!/models/.gitkeep
-/reports/figures/*
-!/reports/figures/.gitkeep
+!/data/raw/Mapping_SC_dataset_20210911.xlsx
+!/data/raw/*.R
+/models/*.joblib
+/submission/*.zip
+/tmp/

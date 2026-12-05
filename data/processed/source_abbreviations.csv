@@ -1,0 +1,16 @@
+Abbreviation,Description
+Zone,"Major climatic zones (D: Dry, I:Intermediate, W:Wet)"
+X,X coordinate
+Y,Y coordinate
+Sample_status,"Cal: Calibration sample sites, Addi: additional calibartion sites, Val:Validation sample sites"
+TC1,Total carbon %
+DEM_N,Elevation
+Slope_d_N,Slope angle
+SAGA_WI_N,SAGA Wetness Index
+Rainfal_N,Mean annual rainfall
+Temp_N,Annual average mean temperature
+Temp_Min_N,Annual average minimum temperature
+Temp_Max_N,Annual average maximum temperature
+VPD_N,Vapour pressure Deficient
+Modis_N,MODIS Enhanced Vegetation Index
+pH,Soil pH

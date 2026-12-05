@@ -12,5 +12,12 @@ figures = "reports/figures"
 [dataset]
 doi = "10.17632/dnw2v82r8y.3"
 source_url = "https://data.mendeley.com/datasets/dnw2v82r8y/3"
-# Columns, units, counts and split filenames await source verification in Phase 02.
-schema_verified = false
+schema_verified = true
+target = "TC1"
+calibration_rows = 888
+evaluation_rows = 99
+
+[validation]
+folds = 5
+coordinate_block_width = 25000
+# Source coordinate units and CRS are unverified; this is not a claimed km distance.

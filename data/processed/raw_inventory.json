@@ -1,0 +1,170 @@
+[
+  {
+    "file": "Environmental_covariates/DEM_N.tif",
+    "bytes": 3474385,
+    "sha256": "341546583473375d8037777efdc4beb2d5546e4d0091269869c25c95d817ea23",
+    "crs": "None",
+    "bounds": [
+      82651.0065817,
+      81489.16152125329,
+      321051.0065817,
+      512789.16108995
+    ],
+    "resolution": [
+      100.0,
+      99.99999989999924
+    ],
+    "nodata": -3.3999999521443642e+38
+  },
+  {
+    "file": "Environmental_covariates/Modis_N.tif",
+    "bytes": 5538143,
+    "sha256": "ca1b3de4bb82280bd2b38c5bc7ce520cbb8e04315299e159db1bd188a82e30c6",
+    "crs": "None",
+    "bounds": [
+      82651.0065817,
+      81489.16152125329,
+      321051.0065817,
+      512789.16108995
+    ],
+    "resolution": [
+      100.0,
+      99.99999989999924
+    ],
+    "nodata": -3.3999999521443642e+38
+  },
+  {
+    "file": "Environmental_covariates/Rainfal_N.tif",
+    "bytes": 5081189,
+    "sha256": "995e7f28d3e9dceab615f464dc4f34ca476bd6daf19cc05b094abba69383abf7",
+    "crs": "None",
+    "bounds": [
+      82651.0065817,
+      81489.16152125329,
+      321051.0065817,
+      512789.16108995
+    ],
+    "resolution": [
+      100.0,
+      99.99999989999924
+    ],
+    "nodata": -3.3999999521443642e+38
+  },
+  {
+    "file": "Environmental_covariates/SAGA_WI_N.tif",
+    "bytes": 5452969,
+    "sha256": "97ed15d2f7be141033733850ec8ee9394805d10d88de36781a18fe4b5f6fdaf2",
+    "crs": "None",
+    "bounds": [
+      82651.0065817,
+      81489.16152125329,
+      321051.0065817,
+      512789.16108995
+    ],
+    "resolution": [
+      100.0,
+      99.99999989999924
+    ],
+    "nodata": -3.3999999521443642e+38
+  },
+  {
+    "file": "Environmental_covariates/Slope_d_N.tif",
+    "bytes": 4546247,
+    "sha256": "d306f0b80bbb8461d451a57a0163554a2f75232b0da7ab02f5a435a1f6e682bf",
+    "crs": "None",
+    "bounds": [
+      82651.0065817,
+      81489.16152125329,
+      321051.0065817,
+      512789.16108995
+    ],
+    "resolution": [
+      100.0,
+      99.99999989999924
+    ],
+    "nodata": -3.3999999521443642e+38
+  },
+  {
+    "file": "Environmental_covariates/Temp_Max_N.tif",
+    "bytes": 5059245,
+    "sha256": "133f3c586bbefd0622ec5328971007383dc3cff3ed7d0bc64814401d96007981",
+    "crs": "None",
+    "bounds": [
+      82651.0065817,
+      81489.16152125329,
+      321051.0065817,
+      512789.16108995
+    ],
+    "resolution": [
+      100.0,
+      99.99999989999924
+    ],
+    "nodata": -3.3999999521443642e+38
+  },
+  {
+    "file": "Environmental_covariates/Temp_Min_N.tif",
+    "bytes": 5074645,
+    "sha256": "b6635979b48013285734655d080ebb9df5db7cda984b0a047abb008eb60e9e7f",
+    "crs": "None",
+    "bounds": [
+      82651.0065817,
+      81489.16152125329,
+      321051.0065817,
+      512789.16108995
+    ],
+    "resolution": [
+      100.0,
+      99.99999989999924
+    ],
+    "nodata": -3.3999999521443642e+38
+  },
+  {
+    "file": "Environmental_covariates/Temp_N.tif",
+    "bytes": 5023994,
+    "sha256": "27b449586dfb2f21e7a76c6cae6ec41ce7a0b43531978006d3178038e73417ea",
+    "crs": "None",
+    "bounds": [
+      82651.0065817,
+      81489.16152125329,
+      321051.0065817,
+      512789.16108995
+    ],
+    "resolution": [
+      100.0,
+      99.99999989999924
+    ],
+    "nodata": -3.3999999521443642e+38
+  },
+  {
+    "file": "Environmental_covariates/VPD_N.tif",
+    "bytes": 5174270,
+    "sha256": "2a0dd505ec8bf4816387d5e340e62ff9961d9226d4661847fc8db80a86f59a0f",
+    "crs": "None",
+    "bounds": [
+      82651.0065817,
+      81489.16152125329,
+      321051.0065817,
+      512789.16108995
+    ],
+    "resolution": [
+      100.0,
+      99.99999989999924
+    ],
+    "nodata": -3.3999999521443642e+38
+  },
+  {
+    "file": "Environmental_covariates.rar",
+    "bytes": 37057675,
+    "sha256": "48fb6fb2e88546f4dcd34af84af9f2dfe16d8161dbdd93a5b5508a4b0ff81fc6"
+  },
+  {
+    "file": "Mapping_SC_dataset_20210911.xlsx",
+    "bytes": 148625,
+    "sha256": "bbc067e9356316cccd03e6c56dfe4b07b0e6a6b086027590da54877e07c9ea57"
+  },
+  {
+    "file": "R_script_PaddyGrowingSoils_Sri Lanka_updated_clhc_20230607_n200.R",
+    "bytes": 12749,
+    "sha256": "bc8b6b459032ac02bdf3b81437a8feb757c8c292fb2afb624c9657c97598160f"
+  }
+]

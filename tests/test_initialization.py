@@ -14,7 +14,7 @@ def test_initial_configuration() -> None:
 
     assert pedon09.__doc__
     assert configuration["project"]["random_seed"] == 42
-    assert configuration["dataset"]["schema_verified"] is False
+    assert configuration["dataset"]["schema_verified"] is True
     for relative_path in configuration["paths"].values():
         path = Path(relative_path)
         assert not path.is_absolute()

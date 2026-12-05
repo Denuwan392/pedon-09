@@ -1,0 +1,19 @@
+column,description,unit,role,unit_source
+DEM_N,Elevation,m,predictor,Original article Table 1
+Slope_d_N,Slope angle,degrees,predictor,Original article Table 1
+SAGA_WI_N,SAGA wetness index,dimensionless,predictor,Original article Table 1
+Rainfal_N,Mean annual rainfall,mm/year,predictor,Original article Table 1
+Temp_N,Annual mean temperature,°C,predictor,Original article Table 1
+Temp_Min_N,Annual minimum temperature,°C,predictor,Original article Table 1
+Temp_Max_N,Annual maximum temperature,°C,predictor,Original article Table 1
+VPD_N,Vapour pressure deficit (source label),kPa,predictor,Original article Table 1
+Modis_N,MODIS enhanced vegetation index,dimensionless,predictor,Original article Table 1
+TC1,"Topsoil total carbon concentration, 0–15 cm",% dry soil mass,target,Workbook / original article
+X,Source X coordinate; CRS not supplied,unverified source units,grouping only,Workbook / original article
+Y,Source Y coordinate; CRS not supplied,unverified source units,grouping only,Workbook / original article
+Zone,D: Dry; I: Intermediate; W: Wet,category,metadata,Workbook / original article
+Sample_status,"Original label, preserved including case and whitespace",category,partition metadata,Workbook / original article
+pH,Laboratory soil pH; excluded to restrict inputs to environmental covariates,pH,unused,Workbook / original article
+sample_id,Stable identifier derived from source row order,identifier,metadata,Workbook / original article
+source_excel_row,Original worksheet row including header,row number,provenance,Workbook / original article
+split,Normalized original sampling partition,category,partition metadata,Workbook / original article
