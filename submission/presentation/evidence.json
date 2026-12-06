@@ -313,6 +313,6 @@
     "warnings": []
   },
   "api": "https://pedon-09-api.victorioussand-63374a30.eastasia.azurecontainerapps.io",
-  "frontend_url": null,
-  "frontend_status": "React + TypeScript frontend under development; Vercel deployment not verified."
+  "frontend_url": "https://pedon-09-frontend.vercel.app",
+  "frontend_status": "React + TypeScript frontend deployed on Vercel and verified against Azure API on 6 December 2026."
 }

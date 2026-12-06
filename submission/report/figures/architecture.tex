@@ -15,8 +15,8 @@
 \draw[flow] (git)--(tests);\draw[flow] (tests)--(docker);\draw[flow] (docker)--(azure);\draw[flow] (azure)--(api);
 \node[box] (oidc) at (8.2,-3.6) {GitHub OIDC\\Entra ID + RBAC};
 \draw[flow,dashed] (oidc.north)--(azure.south);
-\node[box] (web) at (13,-3.6) {React frontend\\in development};
-\draw[flow,dashed] (api.south)--(web.north);
+\node[box] (web) at (13,-3.6) {React frontend\\Vercel hosting};
+\draw[flow] (api.south)--(web.north);
 \node[box] (log) at (3.9,-3.6) {Structured logs\\Log Analytics};
 \draw[flow] (azure.south)--++(0,-.3)-|(log.north);
 \end{tikzpicture}

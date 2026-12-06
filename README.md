@@ -12,20 +12,19 @@ Explainable machine learning and production model-serving system for estimating 
 
 ```mermaid
 flowchart LR
-    User["User Browser"] -->|"HTTPS"| UI["Streamlit Community Cloud\n(app/streamlit_app.py)"]
-    UI -->|"Local Mode"| Local["pedon09.inference"]
-    UI -->|"Remote Mode (PEDON_API_URL)"| ACA["Azure Container Apps\npedon-09-api (FastAPI)"]
+    User["User Browser"] -->|"HTTPS"| Web["React Frontend on Vercel\n(pedon-09-frontend.vercel.app)"]
+    Web -->|"Same-Origin /api/* Proxy\n(frontend/vercel.json)"| ACA["Azure Container Apps\npedon-09-api (FastAPI, East Asia)"]
     GHCR["GHCR\n(ghcr.io/denuwan392/pedon-09-api)"] --> ACA
     ACA --> Log["Azure Monitor & Log Analytics"]
-    GHA["GitHub Actions CI/CD\n(Azure OIDC)"] --> GHCR
+    GHA["GitHub Actions CI/CD\n(Entra ID + GitHub OIDC)"] --> GHCR
     GHA --> ACA
 ```
 
 ### Deployment Status
-- **Code, API, Docker, CI/CD & Tests:** Implemented and verified (`25 passed` in `pytest`, `pip check` clean, Docker CI smoke test passing).
-- **Azure Container Apps (`pedon-09-api`):** Ready for Azure for Students deployment in `southeastasia` (`rg-pedon09`). Pending manual Entra ID OIDC & GitHub `production` variable setup (see `docs/AZURE_DEPLOYMENT.md`). No public Azure URL is live yet.
-- **Streamlit Community Cloud Frontend:** Ready for deployment; pending manual deployment and `PEDON_API_URL` configuration (see `docs/DEPLOYMENT.md`).
-- **Archived GCP Alternative:** Preserved in `docs/GCP_DEPLOYMENT.md` and manual-only `.github/workflows/deploy.yml`.
+- **Production Frontend (Vercel):** Live at https://pedon-09-frontend.vercel.app (React, TypeScript, Vite, Tailwind CSS, Recharts, Zod, TanStack Query; same-origin `/api/*` rewrites in `frontend/vercel.json`, verified `/api/health`, `/api/model/info`, and `SL-0001` `/api/explain` = `3.187648%`).
+- **Production Backend API (Azure Container Apps, East Asia):** Live at https://pedon-09-api.victorioussand-63374a30.eastasia.azurecontainerapps.io (Swagger UI at `/docs`; Consumption plan `0.5 vCPU`, `1.0 GiB`, `min-replicas 0`, `max-replicas 2`; deployed via GitHub Actions run `47645109214`).
+- **CI/CD & Tests:** All 4 GitHub CI/CD checks passing (`25 passed` in `pytest`, `pip check`, SHA-256 verification, Docker smoke test, frontend validation).
+- **Local Research UI Option:** `app/streamlit_app.py` remains preserved for local research demonstrations; `docs/GCP_DEPLOYMENT.md` and manual-only `.github/workflows/deploy.yml` are archived alternatives.
 
 ---
 

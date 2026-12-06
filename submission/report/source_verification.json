@@ -10,7 +10,9 @@
   "model_name": "ebm_interactions_3",
   "model_version": "1.0.0",
   "model_sha256": "31b939c58bb31f2fe5b60429d16c592c5f1b12eb6c417cf06d729d9d4598bb51",
-  "frontend_deployment_verified": false,
+  "frontend_url": "https://pedon-09-frontend.vercel.app",
+  "frontend_deployment_verified": true,
+  "frontend_smoke_test": "passed: HTTP 200, /api/health, /api/model/info, /api/explain SL-0001=3.187648%",
   "references_crossref_dois": [
     "10.1016/j.geodrs.2023.e00745",
     "10.1145/2487575.2487579",

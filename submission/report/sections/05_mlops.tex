@@ -6,7 +6,7 @@ Production uses the frozen \code{ebm\_interactions\_3} pipeline, release \code{v
 
 \begin{figure}[H]\centering
 \input{figures/architecture.tex}
-\caption{Separate offline research and online deployment workflows. Dashed links indicate deployment identity and the frontend still under development. OIDC authenticates the GitHub deployment job to Azure; it does not authenticate end users of the current public prediction API.}\label{fig:architecture}
+\caption{Separate offline research and online deployment workflows. The dashed link indicates CI/CD deployment identity: OIDC authenticates the GitHub deployment job to Azure; it does not authenticate end users of the current public prediction API or Vercel frontend.}\label{fig:architecture}
 \end{figure}
 
 The independent FastAPI service validates nine numeric environmental inputs, rejects malformed values, applies physical checks and reports out-of-range warnings. It loads the saved model once and serves predictions and native explanations without training. The Docker image packages Python 3.11, pinned serving dependencies and the model, runs as a non-root user, and is built for Linux AMD64. GitHub Container Registry (GHCR) stores commit-SHA tags and a moving \code{latest} tag; the image digest provides immutable content identification.

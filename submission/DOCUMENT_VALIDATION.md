@@ -37,10 +37,12 @@ presented as the deployed system. Entra/OIDC/RBAC protect deployment access;
 the tested inference API is public. Troubleshooting causes follow the supplied
 engineering history; the successful workflow is independently verified.
 
-React/Vercel public deployment is not verified. Update instructions are in
-`report/README.md`. Confirm the author's preferred academic name and student
-number before final submission. No original assignment handout with additional
-page constraints was found in the project.
+React/Vercel public deployment is verified at
+`https://pedon-09-frontend.vercel.app` (HTTP 200; `/api/health`, `/api/model/info`,
+and `SL-0001` `/api/explain` = `3.187648%` verified via same-origin Vercel
+rewrites to Azure Container Apps). Confirm the author's preferred academic name
+and student number before final submission. No original assignment handout with
+additional page constraints was found in the project.
 
 ## Compilation and visual inspection
 

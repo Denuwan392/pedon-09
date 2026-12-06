@@ -40,12 +40,12 @@ Sources: reports/global_importance.csv; reports/local_example.json; reports/expl
 
 ## Slide 7 (45 seconds)
 
-Explain that a Docker image packages the saved model and dependencies. CI validates it before CD publishes to GHCR and deploys. GitHub uses short-lived OIDC tokens to obtain Azure deployment access. This does not mean end users must authenticate to the public API. Logs track operations; production accuracy still needs new laboratory observations. The React frontend is under development.
+Explain that a Docker image packages the saved model and dependencies. CI validates it before CD publishes to GHCR and deploys. GitHub uses short-lived OIDC tokens to obtain Azure deployment access. This does not mean end users must authenticate to the public API. Logs track operations; production accuracy still needs new laboratory observations. The React frontend on Vercel proxies /api/* requests to this Azure API.
 
-Sources: .github/workflows/deploy-azure.yml; models/release.json; src/pedon09/api.py; https://github.com/Denuwan392/pedon-09/actions/runs/47645109214; https://pedon-09-api.victorioussand-63374a30.eastasia.azurecontainerapps.io/docs
+Sources: .github/workflows/deploy-azure.yml; models/release.json; src/pedon09/api.py; https://github.com/Denuwan392/pedon-09/actions/runs/47645109214; https://pedon-09-api.victorioussand-63374a30.eastasia.azurecontainerapps.io/docs; https://pedon-09-frontend.vercel.app
 
 ## Slide 8 (30 seconds)
 
-Close on both findings: the EBM is competitive and decomposes each prediction, but its limitations remain material. High-carbon samples can be substantially underestimated. Open Swagger for the live model demonstration if time permits. Frontend deployment is a separate outstanding milestone.
+Close on both findings: the EBM is competitive and decomposes each prediction, but its limitations remain material. High-carbon samples can be substantially underestimated. Open the live Vercel frontend or Swagger API for demonstration if time permits.
 
-Sources: Report limitations; reports/independent_predictions.csv; https://pedon-09-api.victorioussand-63374a30.eastasia.azurecontainerapps.io/docs; https://github.com/Denuwan392/pedon-09
+Sources: Report limitations; reports/independent_predictions.csv; https://pedon-09-frontend.vercel.app; https://pedon-09-api.victorioussand-63374a30.eastasia.azurecontainerapps.io/docs; https://github.com/Denuwan392/pedon-09

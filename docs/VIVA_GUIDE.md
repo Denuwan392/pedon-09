@@ -297,13 +297,13 @@ API: `https://pedon-09-api.victorioussand-63374a30.eastasia.azurecontainerapps.i
 and Southeast Asia references were historical plans, not the active deployment.
 
 **React frontend and Vercel hosting:** The web interface (`frontend/`) is built
-with React, TypeScript, Vite, Tailwind CSS, Recharts, Zod, and TanStack Query.
-Because the Azure FastAPI service does not emit browser CORS headers,
-`frontend/vercel.json` defines explicit same-origin rewrites for the seven `/api/*`
-routes to the Azure Container Apps backend. Local browser integration with the
-live Azure backend has been tested; public Vercel deployment remains pending
-final verification. (The earlier `app/streamlit_app.py` remains a local research
-demo option.)
+with React, TypeScript, Vite, Tailwind CSS, Recharts, Zod, and TanStack Query,
+and is live on Vercel at `https://pedon-09-frontend.vercel.app`. Because the
+Azure FastAPI service does not emit browser CORS headers, `frontend/vercel.json`
+defines explicit same-origin rewrites for the seven `/api/*` routes to the Azure
+Container Apps backend (verified on 6 December 2026 via `/api/health`,
+`/api/model/info`, and `SL-0001` `/api/explain` returning `3.187648%`). (The
+earlier `app/streamlit_app.py` remains a local research demo option.)
 
 **Monitoring limitations:** Structured JSON logs capture request IDs, model
 version, endpoint, status, duration, and out-of-distribution warnings for Azure
