@@ -27,3 +27,4 @@ mlartifacts/
 /tmp/
 /reproduction/
 node_modules
+/.chart-data-*/
