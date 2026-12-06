@@ -1,0 +1,40 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "rewrites": [
+    {
+      "source": "/api/health",
+      "destination": "https://pedon-09-api.victorioussand-63374a30.eastasia.azurecontainerapps.io/health"
+    },
+    {
+      "source": "/api/ready",
+      "destination": "https://pedon-09-api.victorioussand-63374a30.eastasia.azurecontainerapps.io/ready"
+    },
+    {
+      "source": "/api/model/info",
+      "destination": "https://pedon-09-api.victorioussand-63374a30.eastasia.azurecontainerapps.io/model/info"
+    },
+    {
+      "source": "/api/model/metrics",
+      "destination": "https://pedon-09-api.victorioussand-63374a30.eastasia.azurecontainerapps.io/model/metrics"
+    },
+    {
+      "source": "/api/model/importance",
+      "destination": "https://pedon-09-api.victorioussand-63374a30.eastasia.azurecontainerapps.io/model/importance"
+    },
+    {
+      "source": "/api/predict",
+      "destination": "https://pedon-09-api.victorioussand-63374a30.eastasia.azurecontainerapps.io/predict"
+    },
+    {
+      "source": "/api/explain",
+      "destination": "https://pedon-09-api.victorioussand-63374a30.eastasia.azurecontainerapps.io/explain"
+    },
+    {
+      "source": "/((?!api/|data/|assets/|favicon\\.svg).*)",
+      "destination": "/index.html"
+    }
+  ]
+}
