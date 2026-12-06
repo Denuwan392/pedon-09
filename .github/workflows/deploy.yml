@@ -1,0 +1,101 @@
+name: Deploy PEDON-09 API to Cloud Run
+
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Validate PEDON-09"]
+    types: [completed]
+    branches: [main]
+
+concurrency:
+  group: deploy-cloud-run
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  deploy:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main')
+    runs-on: ubuntu-latest
+    environment: production
+    env:
+      REGION: ${{ vars.GCP_REGION || 'asia-southeast1' }}
+      AR_REPO: ${{ vars.ARTIFACT_REGISTRY_REPO || 'pedon-09' }}
+      SERVICE_NAME: ${{ vars.CLOUD_RUN_SERVICE || 'pedon-09-api' }}
+    steps:
+      - name: Verify GCP deployment configuration is present
+        run: |
+          if [ -z "${{ vars.GCP_PROJECT_ID }}" ] || [ -z "${{ vars.GCP_WIF_PROVIDER }}" ] || [ -z "${{ vars.GCP_DEPLOY_SA_EMAIL }}" ]; then
+            echo "Missing required GitHub repository/environment variables: GCP_PROJECT_ID, GCP_WIF_PROVIDER, GCP_DEPLOY_SA_EMAIL." >&2
+            exit 1
+          fi
+
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install and run pre-deployment test suite
+        run: |
+          python -m pip install -r requirements.txt -e .
+          python -m pytest -q
+
+      - name: Authenticate to Google Cloud via Workload Identity Federation
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOY_SA_EMAIL }}
+
+      - name: Configure Docker for Artifact Registry
+        run: gcloud auth configure-docker "${{ env.REGION }}-docker.pkg.dev" --quiet
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build and push immutable container image
+        id: build
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: Dockerfile.api
+          platforms: linux/amd64
+          push: true
+          tags: |
+            ${{ env.REGION }}-docker.pkg.dev/${{ vars.GCP_PROJECT_ID }}/${{ env.AR_REPO }}/${{ env.SERVICE_NAME }}:${{ github.sha }}
+            ${{ env.REGION }}-docker.pkg.dev/${{ vars.GCP_PROJECT_ID }}/${{ env.AR_REPO }}/${{ env.SERVICE_NAME }}:latest
+
+      - name: Deploy to Google Cloud Run
+        id: deploy
+        uses: google-github-actions/deploy-cloudrun@v2
+        with:
+          service: ${{ env.SERVICE_NAME }}
+          region: ${{ env.REGION }}
+          image: ${{ env.REGION }}-docker.pkg.dev/${{ vars.GCP_PROJECT_ID }}/${{ env.AR_REPO }}/${{ env.SERVICE_NAME }}:${{ github.sha }}
+          flags: >-
+            --service-account=pedon09-runtime@${{ vars.GCP_PROJECT_ID }}.iam.gserviceaccount.com
+            --cpu=1
+            --memory=1Gi
+            --min-instances=0
+            --max-instances=2
+            --concurrency=20
+            --timeout=60
+            --allow-unauthenticated
+          env_vars: |
+            PEDON_IMAGE_TAG=${{ github.sha }}
+
+      - name: Run Cloud Run HTTPS smoke test
+        run: python scripts/smoke_test.py --base-url "${{ steps.deploy.outputs.url }}"
+
+      - name: Publish deployment summary
+        run: |
+          echo "### PEDON-09 Cloud Run Deployment" >> "$GITHUB_STEP_SUMMARY"
+          echo "- **Service URL:** ${{ steps.deploy.outputs.url }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "- **Image Tag:** \`${{ github.sha }}\`" >> "$GITHUB_STEP_SUMMARY"
