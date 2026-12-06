@@ -20,17 +20,17 @@ MLOps (Machine Learning Operations) is the discipline of reliably packaging, ver
 - **Docker Image (`Dockerfile.api`):** Immutable, read-only blueprint containing Python 3.11, `libgomp1`, pinned `requirements-api.txt`, `src/pedon09`, and `selected_ebm.joblib`.
 - **Container:** A running instance of that image (e.g., `uvicorn pedon09.api:app` executing as non-root user `pedon` on port `8080`).
 
-### 5. Artifact Registry
-Google Artifact Registry (`asia-southeast1-docker.pkg.dev/<PROJECT_ID>/pedon-09`) stores immutable Docker images tagged by Git commit SHA (`<SHA>`), ensuring the exact tested build is what runs in Cloud Run.
+### 5. Container Registry (GHCR vs. ACR)
+**GitHub Container Registry (`ghcr.io/denuwan392/pedon-09-api`)** stores immutable `linux/amd64` Docker images tagged by Git commit SHA (`<SHA>`). For a public student repository, GHCR costs **$0/month**, preserving the $100 Azure for Students credits compared to Azure Container Registry Basic (~$5/month).
 
-### 6. Cloud Run Services, Revisions, and Serverless Scaling
-- **Service (`pedon-09-api`):** The stable HTTPS endpoint.
-- **Revision:** An immutable snapshot of a deployed container image + configuration (`K_REVISION`).
-- **Serverless Scaling:** Configured with `min-instances=0` (scales to zero when idle to save cost) and `max-instances=2` (caps peak spend and concurrency).
+### 6. Azure Container Apps, Revisions, and Serverless Scaling
+- **Container App (`pedon-09-api`):** The stable HTTPS endpoint on the **Consumption plan** (`southeastasia`).
+- **Revision:** An immutable snapshot of a deployed container image + configuration (`CONTAINER_APP_REVISION`).
+- **Serverless Scaling:** Configured with `min-replicas: 0` (scale-to-zero when idle, within the 180,000 vCPU-s/month free grant) and `max-replicas: 2` (caps peak concurrency).
 
-### 7. Google Cloud IAM & Workload Identity Federation (WIF)
-- **IAM:** Least-privilege separation between `pedon09-runtime` (runs the container) and `pedon09-deployer` (pushes images and deploys revisions).
-- **Workload Identity Federation:** Allows GitHub Actions to authenticate to GCP using short-lived OIDC tokens instead of storing long-lived service-account JSON keys in GitHub Secrets.
+### 7. Microsoft Entra ID RBAC & GitHub OIDC
+- **RBAC:** Least-privilege `Contributor` role assigned to `pedon09-github-oidc` scoped strictly to resource group `rg-pedon09`.
+- **GitHub OIDC Federated Credentials:** Allows GitHub Actions to authenticate to Azure using short-lived OIDC tokens instead of permanent client secrets.
 
 ### 8. Experiment Tracking vs. Model Versioning
 - **Experiment Tracking (MLflow, `mlruns/`):** Records exploratory CV runs, hyperparameters, and figures during research.
@@ -38,7 +38,7 @@ Google Artifact Registry (`asia-southeast1-docker.pkg.dev/<PROJECT_ID>/pedon-09`
 
 ### 9. Smoke Testing & Rollback
 - **Smoke Testing (`scripts/smoke_test.py`):** Verifies `/health`, `/ready`, `/model/info`, `/predict` (`SL-0001` ≈ `3.187648%`), and `/explain` reconstruction immediately after deployment.
-- **Rollback:** Instant traffic shift back to a previous immutable Cloud Run revision (`gcloud run services update-traffic pedon-09-api --to-revisions=<PREVIOUS>=100`).
+- **Rollback:** Instant traffic shift back to a previous immutable Azure Container Apps revision (`az containerapp ingress traffic set --name pedon-09-api --resource-group rg-pedon09 --revision-weight <PREVIOUS>=100`).
 
 ### 10. Monitoring, Model Drift, and Production Inference Lifecycle
 - **Production Lifecycle:** User submits 9 covariates in Streamlit → HTTPS `POST /explain` to Cloud Run → Pydantic + `validate_inputs()` check types/domain → `selected_ebm.joblib` predicts + computes exact additive contributions → structured JSON log written to Cloud Logging → Streamlit renders waterfall chart.

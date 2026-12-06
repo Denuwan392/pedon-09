@@ -14,17 +14,18 @@ Explainable machine learning and production model-serving system for estimating 
 flowchart LR
     User["User Browser"] -->|"HTTPS"| UI["Streamlit Community Cloud\n(app/streamlit_app.py)"]
     UI -->|"Local Mode"| Local["pedon09.inference"]
-    UI -->|"Remote Mode (PEDON_API_URL)"| CR["Google Cloud Run\npedon-09-api (FastAPI)"]
-    AR["Artifact Registry\n(pedon-09)"] --> CR
-    CR --> Log["Cloud Logging & Monitoring"]
-    GHA["GitHub Actions CI/CD\n(WIF OIDC)"] --> AR
-    GHA --> CR
+    UI -->|"Remote Mode (PEDON_API_URL)"| ACA["Azure Container Apps\npedon-09-api (FastAPI)"]
+    GHCR["GHCR\n(ghcr.io/denuwan392/pedon-09-api)"] --> ACA
+    ACA --> Log["Azure Monitor & Log Analytics"]
+    GHA["GitHub Actions CI/CD\n(Azure OIDC)"] --> GHCR
+    GHA --> ACA
 ```
 
 ### Deployment Status
-- **Code, API, Docker, CI/CD & Tests:** Implemented and verified locally (`25 passed` in `pytest`, `pip check` clean).
-- **Google Cloud Run API (`pedon-09-api`):** Pending manual GCP project/billing authorization & Workload Identity Federation setup (see `docs/GCP_DEPLOYMENT.md`). No public API URL is live yet.
+- **Code, API, Docker, CI/CD & Tests:** Implemented and verified (`25 passed` in `pytest`, `pip check` clean, Docker CI smoke test passing).
+- **Azure Container Apps (`pedon-09-api`):** Ready for Azure for Students deployment in `southeastasia` (`rg-pedon09`). Pending manual Entra ID OIDC & GitHub `production` variable setup (see `docs/AZURE_DEPLOYMENT.md`). No public Azure URL is live yet.
 - **Streamlit Community Cloud Frontend:** Ready for deployment; pending manual deployment and `PEDON_API_URL` configuration (see `docs/DEPLOYMENT.md`).
+- **Archived GCP Alternative:** Preserved in `docs/GCP_DEPLOYMENT.md` and manual-only `.github/workflows/deploy.yml`.
 
 ---
 
@@ -83,16 +84,18 @@ curl -sS -X POST http://127.0.0.1:8080/explain \
 
 ## CI/CD, Versioning, Monitoring & Operations
 
-- **CI/CD (`.github/workflows/`):** `tests.yml` validates dependencies, model checksums, all 25 tests, and the Docker build; `deploy.yml` deploys to Cloud Run via keyless Workload Identity Federation and runs `scripts/smoke_test.py`. See `docs/CI_CD.md`.
+- **CI/CD (`.github/workflows/`):** `tests.yml` validates dependencies, model checksums, all 25 tests, and the Docker build + smoke test; `deploy-azure.yml` deploys to Azure Container Apps via keyless GitHub OIDC + GHCR and runs `scripts/smoke_test.py`. See `docs/AZURE_CI_CD.md`.
 - **Model Versioning:** Frozen release metadata in `models/release.json` (`v1.0.0`, SHA-256 `31b939c5...`), separate from MLflow experiment tracking (`mlruns/`).
-- **Monitoring:** Structured JSON request logs (without raw payloads) feed Google Cloud Logging and Cloud Monitoring. See `docs/MODEL_SERVING.md`.
-- **Billing, Rollback & Cleanup:** `min-instances=0`, `max-instances=2`, `1 vCPU`, `1 GiB`. Rollback and resource deletion commands are documented in `docs/CI_CD.md` and `docs/GCP_DEPLOYMENT.md`.
+- **Monitoring:** Structured JSON request logs (without raw payloads) feed Azure Monitor / Log Analytics. See `docs/MODEL_SERVING.md`.
+- **Cost Protection, Rollback & Cleanup:** Consumption plan (`0.5 vCPU`, `1.0 GiB`, `min-replicas 0`, `max-replicas 2`), GHCR (`$0/mo`), and `$5` budget alert. See `docs/AZURE_COST_MANAGEMENT.md` and `docs/AZURE_DEPLOYMENT.md`.
 
 ## Documentation Index
 
+- `docs/AZURE_DEPLOYMENT.md` — Azure for Students setup, Container Apps deployment, monitoring & cleanup
+- `docs/AZURE_CI_CD.md` — Azure GitHub Actions CI/CD & OIDC variables
+- `docs/AZURE_COST_MANAGEMENT.md` — $100 student credit protection, pricing & $5 budget alert
 - `docs/CLOUD_ARCHITECTURE.md` — System architecture & minimal serving footprint
-- `docs/GCP_DEPLOYMENT.md` — Authorized GCP infrastructure setup, deployment & cleanup
-- `docs/CI_CD.md` — GitHub Actions CI/CD, WIF variables & rollback
-- `docs/MODEL_SERVING.md` — FastAPI contract, versioning & Cloud Monitoring
+- `docs/MODEL_SERVING.md` — FastAPI contract, versioning & Azure Monitor queries
 - `docs/MLOPS_GUIDE.md` — Undergraduate viva & MLOps study guide
 - `docs/DEPLOYMENT.md` — Streamlit Community Cloud deployment & `PEDON_API_URL` config
+- `docs/GCP_DEPLOYMENT.md` / `docs/CI_CD.md` — Archived GCP Cloud Run alternative

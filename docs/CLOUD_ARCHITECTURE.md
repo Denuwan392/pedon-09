@@ -4,7 +4,7 @@
 
 This document defines the production-oriented cloud MLOps extension for **PEDON-09** (Explainable Boosting Machine for topsoil total carbon estimation in Sri Lankan paddy soils). The completed CM3720 academic baseline is preserved at Git tag `v1.0.0-assignment` (commit `fcc4751`).
 
-The extension decouples the **user interface** (Streamlit Community Cloud) from **model serving** (FastAPI on Google Cloud Run), backed by **Google Artifact Registry**, **GitHub Actions CI/CD** with **Workload Identity Federation (WIF)**, and **Google Cloud Logging / Monitoring**, while preserving all frozen research artifacts and scientific methodology.
+The extension decouples the **user interface** (Streamlit Community Cloud) from **model serving** (FastAPI on **Azure Container Apps**, Consumption plan), backed by **GitHub Container Registry (GHCR)**, **GitHub Actions CI/CD** with **Microsoft Entra ID / GitHub OIDC**, and **Azure Monitor / Log Analytics**, while preserving all frozen research artifacts and scientific methodology. *(The earlier GCP Cloud Run configuration is preserved in `docs/GCP_DEPLOYMENT.md` as an archived alternative.)*
 
 ---
 
@@ -32,17 +32,17 @@ To keep the Cloud Run container small, fast, and deterministic, only the followi
 flowchart LR
     User["Researcher / User Browser"] -->|"HTTPS"| UI["Streamlit Community Cloud\n(app/streamlit_app.py)"]
     UI -->|"Local Mode\n(selected_ebm.joblib)"| LocalInf["Local pedon09.inference"]
-    UI -->|"Remote Mode\nHTTPS (PEDON_API_URL)"| CR["Google Cloud Run\npedon-09-api (FastAPI + Uvicorn)"]
+    UI -->|"Remote Mode\nHTTPS (PEDON_API_URL)"| ACA["Azure Container Apps\npedon-09-api (FastAPI + Uvicorn)"]
 
-    subgraph GCP["Google Cloud Platform (asia-southeast1)"]
-        AR["Artifact Registry\n(pedon-09)"] -->|"Immutable SHA Image"| CR
-        CR -->|"Structured JSON stdout"| Log["Cloud Logging & Cloud Monitoring"]
+    subgraph Azure["Microsoft Azure (southeastasia · Consumption)"]
+        GHCR["GitHub Container Registry\n(ghcr.io/denuwan392/pedon-09-api)"] -->|"Immutable SHA Image"| ACA
+        ACA -->|"Structured JSON stdout"| Log["Azure Monitor & Log Analytics"]
     end
 
     subgraph GitHub["GitHub (Denuwan392/pedon-09)"]
-        CI["CI Workflow\n(tests + Docker build)"] -->|"on main pass"| CD["CD Workflow\n(workflow_dispatch / main)"]
-        CD -->|"Workload Identity Federation\n(OIDC, keyless)"| AR
-        CD -->|"Deploy & Smoke Test"| CR
+        CI["CI Workflow\n(tests + Docker build)"] -->|"on main pass"| CD["Azure CD Workflow\n(workflow_dispatch / main)"]
+        CD -->|"GitHub OIDC\n(Entra ID, keyless)"| ACA
+        CD -->|"Push SHA Image"| GHCR
     end
 ```
 

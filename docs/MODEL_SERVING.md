@@ -40,9 +40,9 @@ curl -sS -X POST "${API_URL}/explain" \
 |---|---|
 | **Experiment tracking** | Local `mlruns/` (MLflow) recording CV folds, parameters, and evaluation artifacts |
 | **Model artifact versioning** | `models/release.json` (`ebm_interactions_3`, `v1.0.0`, SHA-256 `31b939c5...`, dataset SHA-256 `ba3f4098...`) |
-| **Container registry** | Google Artifact Registry (`asia-southeast1-docker.pkg.dev/<PROJECT_ID>/pedon-09/pedon-09-api:<GIT_SHA>`) |
-| **Production deployment** | Cloud Run service `pedon-09-api` |
-| **Cloud service revision** | Immutable Cloud Run revision (`K_REVISION`, e.g. `pedon-09-api-00001-abc`) |
+| **Container registry** | GitHub Container Registry (`ghcr.io/denuwan392/pedon-09-api:<GIT_SHA>`) |
+| **Production deployment** | Azure Container Apps (`pedon-09-api` in `rg-pedon09`) |
+| **Cloud service revision** | Immutable Azure Container Apps revision (`CONTAINER_APP_REVISION`, fallback `K_REVISION`) |
 
 ---
 
@@ -67,26 +67,21 @@ Every `/predict` and `/explain` request emits a single-line JSON log to `stdout`
 
 Raw feature payloads are **not** logged.
 
-### Inspecting Logs & Metrics in Google Cloud
+### Inspecting Logs & Metrics in Azure Monitor
 
-- **Application logs (Cloud Logging):**
+- **CLI live log stream:**
   ```sh
-  gcloud logging read \
-    'resource.type="cloud_run_revision" AND resource.labels.service_name="pedon-09-api"' \
-    --limit=50 --format=json
+  az containerapp logs show --name pedon-09-api --resource-group rg-pedon09 --follow
   ```
-- **OOD warnings only:**
-  ```sh
-  gcloud logging read \
-    'resource.type="cloud_run_revision" AND resource.labels.service_name="pedon-09-api" AND jsonPayload.ood_warning=true' \
-    --limit=20
+- **Log Analytics KQL (all structured inference logs):**
+  ```kql
+  ContainerAppConsoleLogs_CL
+  | where ContainerAppName_s == "pedon-09-api"
+  | extend parsed = parse_json(Log_s)
+  | project TimeGenerated, parsed.endpoint, parsed.http_status, parsed.duration_ms, parsed.ood_warning
+  | order by TimeGenerated desc
   ```
-- **Container startup failures:** Filter `severity>=ERROR` in Cloud Logging or inspect revision conditions via `gcloud run revisions describe <REVISION> --region=asia-southeast1`.
-- **Cloud Monitoring (Metrics Explorer, `run.googleapis.com`):**
-  - Request count & HTTP status codes: `run.googleapis.com/request_count`
-  - Response latency (p50 / p95 / p99): `run.googleapis.com/request_latencies`
-  - CPU & memory utilization: `run.googleapis.com/container/cpu/utilizations`, `run.googleapis.com/container/memory/utilizations`
-  - Active / idle instance counts: `run.googleapis.com/container/instance_count`
+- **Azure Monitor Metrics:** Request count, response latency, CPU/memory usage, and replica count are available under **Azure Portal -> `pedon-09-api` -> Monitoring -> Metrics**.
 
 ### Monitoring Boundaries (Important Scientific Distinction)
 
