@@ -26,3 +26,4 @@ mlartifacts/
 /submission/*.zip
 /tmp/
 /reproduction/
+node_modules
