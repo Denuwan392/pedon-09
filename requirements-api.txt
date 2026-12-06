@@ -1,0 +1,10 @@
+# Lean production runtime dependencies for the FastAPI model-serving container.
+numpy==1.26.4
+pandas==2.2.3
+scipy==1.15.2
+scikit-learn==1.6.1
+interpret-core==0.6.10
+joblib==1.4.2
+fastapi==0.165.2
+uvicorn==0.55.0
+pydantic==2.14.4
