@@ -1,0 +1,46 @@
+# Production container for PEDON-09 FastAPI model-serving API (linux/amd64).
+FROM python:3.11-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PYTHONPATH=/app/src \
+    PORT=8080
+
+# Native OpenMP runtime required by InterpretML EBM.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libgomp1 \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+COPY requirements-api.txt ./
+RUN python -m pip install --no-cache-dir -r requirements-api.txt
+
+# Copy only minimal runtime configuration, serving source, and frozen artifacts.
+COPY configs/default.toml configs/default.toml
+COPY src/pedon09/__init__.py src/pedon09/__init__.py
+COPY src/pedon09/settings.py src/pedon09/settings.py
+COPY src/pedon09/data.py src/pedon09/data.py
+COPY src/pedon09/preprocessing.py src/pedon09/preprocessing.py
+COPY src/pedon09/inference.py src/pedon09/inference.py
+COPY src/pedon09/versioning.py src/pedon09/versioning.py
+COPY src/pedon09/logging_utils.py src/pedon09/logging_utils.py
+COPY src/pedon09/api.py src/pedon09/api.py
+
+COPY models/selected_ebm.joblib models/selected_ebm.joblib
+COPY models/selection.json models/selection.json
+COPY models/training_manifest.json models/training_manifest.json
+COPY models/release.json models/release.json
+
+COPY reports/independent_metrics.csv reports/independent_metrics.csv
+COPY reports/global_importance.csv reports/global_importance.csv
+COPY reports/evaluation_manifest.json reports/evaluation_manifest.json
+
+RUN useradd --create-home --uid 10001 pedon \
+    && chown -R pedon:pedon /app
+
+USER pedon
+
+EXPOSE 8080
+
+CMD ["sh", "-c", "uvicorn pedon09.api:app --host 0.0.0.0 --port ${PORT:-8080}"]
