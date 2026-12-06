@@ -19,8 +19,8 @@ Explainable machine learning and production model-serving system for estimating 
 | **Processed Dataset (888 Cal / 99 Eval)** | https://github.com/Denuwan392/pedon-09/tree/main/data/processed |
 | **Original Dataset (Mendeley Data V3, CC BY 4.0)** | https://doi.org/10.17632/dnw2v82r8y.3 |
 | **Original Research Paper (*Geoderma Regional*)** | https://doi.org/10.1016/j.geodrs.2023.e00745 |
-| **Research Report & Viva Guide** | [docs/RESEARCH_REPORT.md](docs/RESEARCH_REPORT.md) · [docs/VIVA_GUIDE.md](docs/VIVA_GUIDE.md) |
-| **Presentation Slides (PDF)** | [submission/PEDON09_Presentation.pdf](submission/PEDON09_Presentation.pdf) |
+| **Research Report & Viva Guide** | [submission/PEDON09_Report.pdf](submission/PEDON09_Report.pdf) · [docs/RESEARCH_REPORT.md](docs/RESEARCH_REPORT.md) · [docs/VIVA_GUIDE.md](docs/VIVA_GUIDE.md) |
+| **Presentation Slides (PDF / PPTX)** | [submission/PEDON09_Conference.pdf](submission/PEDON09_Conference.pdf) · [submission/PEDON09_Conference.pptx](submission/PEDON09_Conference.pptx) |
 
 ---
 
