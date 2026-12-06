@@ -3,8 +3,24 @@
 Explainable machine learning and production model-serving system for estimating topsoil total carbon concentration (`TC1`, % dry soil mass at 0–15 cm) in Sri Lankan paddy ecosystems.
 
 - **Academic Baseline Tag:** `v1.0.0-assignment` (`fcc4751`, CM3720 – Machine Learning, University of Moratuwa)
-- **Dataset:** Paranavithana et al. (2023), Mendeley Data V3 — https://doi.org/10.17632/dnw2v82r8y.3 (888 calibration / 99 independent evaluation, 9 environmental predictors)
 - **Selected Model:** `ebm_interactions_3` (`v1.0.0`, independent RMSE `1.3733`, MAE `0.8523`, $R^2$ `0.6106`, +3.30% RMSE improvement over Random Forest)
+
+## Live Links & Resources
+
+| Resource | Link |
+|---|---|
+| **Live Web Application (Vercel)** | https://pedon-09-frontend.vercel.app |
+| **Live Model-Serving API (Azure Container Apps)** | https://pedon-09-api.victorioussand-63374a30.eastasia.azurecontainerapps.io |
+| **API Interactive Docs (Swagger / OpenAPI)** | https://pedon-09-api.victorioussand-63374a30.eastasia.azurecontainerapps.io/docs |
+| **API Readiness Endpoint** | https://pedon-09-api.victorioussand-63374a30.eastasia.azurecontainerapps.io/ready |
+| **GitHub Repository** | https://github.com/Denuwan392/pedon-09 |
+| **GitHub Actions CI/CD** | https://github.com/Denuwan392/pedon-09/actions |
+| **Container Registry (GHCR)** | https://github.com/Denuwan392/pedon-09/pkgs/container/pedon-09-api |
+| **Processed Dataset (888 Cal / 99 Eval)** | https://github.com/Denuwan392/pedon-09/tree/main/data/processed |
+| **Original Dataset (Mendeley Data V3, CC BY 4.0)** | https://doi.org/10.17632/dnw2v82r8y.3 |
+| **Original Research Paper (*Geoderma Regional*)** | https://doi.org/10.1016/j.geodrs.2023.e00745 |
+| **Research Report & Viva Guide** | [docs/RESEARCH_REPORT.md](docs/RESEARCH_REPORT.md) · [docs/VIVA_GUIDE.md](docs/VIVA_GUIDE.md) |
+| **Presentation Slides (PDF)** | [submission/PEDON09_Presentation.pdf](submission/PEDON09_Presentation.pdf) |
 
 ---
 
@@ -90,11 +106,12 @@ curl -sS -X POST http://127.0.0.1:8080/explain \
 
 ## Documentation Index
 
-- `docs/AZURE_DEPLOYMENT.md` — Azure for Students setup, Container Apps deployment, monitoring & cleanup
-- `docs/AZURE_CI_CD.md` — Azure GitHub Actions CI/CD & OIDC variables
-- `docs/AZURE_COST_MANAGEMENT.md` — $100 student credit protection, pricing & $5 budget alert
-- `docs/CLOUD_ARCHITECTURE.md` — System architecture & minimal serving footprint
-- `docs/MODEL_SERVING.md` — FastAPI contract, versioning & Azure Monitor queries
-- `docs/MLOPS_GUIDE.md` — Undergraduate viva & MLOps study guide
-- `docs/DEPLOYMENT.md` — Streamlit Community Cloud deployment & `PEDON_API_URL` config
-- `docs/GCP_DEPLOYMENT.md` / `docs/CI_CD.md` — Archived GCP Cloud Run alternative
+- [docs/AZURE_DEPLOYMENT.md](docs/AZURE_DEPLOYMENT.md) — Azure for Students setup, Container Apps deployment, monitoring & cleanup
+- [docs/AZURE_CI_CD.md](docs/AZURE_CI_CD.md) — Azure GitHub Actions CI/CD & OIDC variables
+- [docs/AZURE_COST_MANAGEMENT.md](docs/AZURE_COST_MANAGEMENT.md) — $100 student credit protection, pricing & $5 budget alert
+- [docs/VERCEL_DEPLOYMENT.md](docs/VERCEL_DEPLOYMENT.md) — Vercel frontend deployment & same-origin `/api/*` rewrites
+- [docs/CLOUD_ARCHITECTURE.md](docs/CLOUD_ARCHITECTURE.md) — System architecture & minimal serving footprint
+- [docs/MODEL_SERVING.md](docs/MODEL_SERVING.md) — FastAPI contract, versioning & Azure Monitor queries
+- [docs/MLOPS_GUIDE.md](docs/MLOPS_GUIDE.md) — Undergraduate viva & MLOps study guide
+- [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) — Streamlit Community Cloud deployment & `PEDON_API_URL` config
+- [docs/GCP_DEPLOYMENT.md](docs/GCP_DEPLOYMENT.md) / [docs/CI_CD.md](docs/CI_CD.md) — Archived GCP Cloud Run alternative
