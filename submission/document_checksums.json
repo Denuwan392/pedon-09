@@ -1,14 +1,14 @@
 {
   "submission/PEDON09_Report.pdf": {
-    "sha256": "d059bd41842eb198d2337ff7fafe0eb37fa2b75ac0f997258e2c9241f54fa73a",
-    "bytes": 176375
+    "sha256": "f75ea0c9d9a15ba27a92c3f500c791d9a1e174b46bd232fce8354498747db343",
+    "bytes": 176564
   },
-  "submission/PEDON09_Presentation.pptx": {
-    "sha256": "33fafe945e3796183802aff7ee2c5e28b97a4b8bb51d7fbb7920b5a7ed3cc439",
-    "bytes": 59337
+  "submission/PEDON09_Conference.pptx": {
+    "sha256": "07b27fbf9a64e96b7fa4c7a2e2acdb8d3fcd2d0308196d0b5fdab75e4882d2eb",
+    "bytes": 302949
   },
-  "submission/PEDON09_Presentation.pdf": {
-    "sha256": "1511152e42094e7de92ef51fe3bb31dfe231b9967e864f115e35971eabcdf482",
-    "bytes": 254187
+  "submission/PEDON09_Conference.pdf": {
+    "sha256": "4073d6caf831f7bbcd8a8cf72d52075a4237fa39cff45b09c0a621ef4679abe1",
+    "bytes": 1845154
   }
 }
