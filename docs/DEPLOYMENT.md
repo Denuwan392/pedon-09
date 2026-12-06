@@ -17,7 +17,13 @@ is claimed. No credentials are required by the prediction application itself.
 3. Repository: `Denuwan392/pedon-09`; branch: `main`;
    main file path: `app/streamlit_app.py`.
 4. Open **Advanced settings**, select **Python 3.11**, then save.
-5. Choose an available subdomain and click **Deploy**. No secrets are needed.
+5. Choose an available subdomain and click **Deploy**.
+   - **Local artifact mode:** No secrets are needed; the app loads `models/selected_ebm.joblib` directly.
+   - **Remote Cloud Run mode:** Open **Advanced settings -> Secrets** and set:
+     ```toml
+     PEDON_API_URL = "https://<your-cloud-run-service-url>"
+     ```
+     When `PEDON_API_URL` is configured, predictions and local explanations are routed exclusively to the Cloud Run FastAPI service (with no silent fallback to local inference on error).
 6. After the application opens, visit **Soil carbon prediction**, leave example
    `SL-0001` selected and click **Estimate carbon**. Expected recorded example:
    approximately 3.188% total carbon, base approximately 2.413%, with an exact
