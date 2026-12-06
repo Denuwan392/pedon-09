@@ -1,11 +1,8 @@
-name: Deploy PEDON-09 API to Cloud Run
+name: Deploy PEDON-09 API to Cloud Run (Archived GCP Alternative)
 
+# Archived: manual workflow_dispatch only so GCP deployment never runs automatically on main.
 on:
   workflow_dispatch:
-  workflow_run:
-    workflows: ["Validate PEDON-09"]
-    types: [completed]
-    branches: [main]
 
 concurrency:
   group: deploy-cloud-run

@@ -1,0 +1,148 @@
+name: Deploy PEDON-09 API to Azure Container Apps
+
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Validate PEDON-09"]
+    types: [completed]
+    branches: [main]
+
+concurrency:
+  group: deploy-azure-container-apps
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  id-token: write
+  packages: write
+
+jobs:
+  deploy:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main')
+    runs-on: ubuntu-latest
+    environment: production
+    env:
+      RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP || 'rg-pedon09' }}
+      ACA_ENV: ${{ vars.AZURE_CONTAINER_ENV || 'pedon09-env' }}
+      ACA_APP: ${{ vars.AZURE_CONTAINER_APP || 'pedon-09-api' }}
+      AZURE_LOCATION: ${{ vars.AZURE_LOCATION || 'southeastasia' }}
+    steps:
+      - name: Verify Azure OIDC configuration is present
+        run: |
+          if [ -z "${{ vars.AZURE_CLIENT_ID }}" ] || [ -z "${{ vars.AZURE_TENANT_ID }}" ] || [ -z "${{ vars.AZURE_SUBSCRIPTION_ID }}" ]; then
+            echo "Missing required GitHub variables: AZURE_CLIENT_ID, AZURE_TENANT_ID, AZURE_SUBSCRIPTION_ID." >&2
+            exit 1
+          fi
+
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Run pre-deployment tests and checksum verification
+        run: |
+          python -m pip install -r requirements.txt -e .
+          python -c "
+          from pedon09.inference import load_model
+          from pedon09.versioning import load_release_metadata
+          _, sel = load_model()
+          rel = load_release_metadata()
+          assert sel['selected_model_sha256'] == rel['model_artifact_sha256']
+          "
+          python -m pytest -q
+
+      - name: Compute lowercase GHCR image name
+        id: meta
+        run: |
+          OWNER_LOWER=$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
+          SHA="${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}"
+          echo "image_repo=ghcr.io/${OWNER_LOWER}/pedon-09-api" >> "$GITHUB_OUTPUT"
+          echo "image_sha=${SHA}" >> "$GITHUB_OUTPUT"
+
+      - name: Log in to GitHub Container Registry (GHCR)
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build and push immutable linux/amd64 image to GHCR
+        id: build
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: Dockerfile.api
+          platforms: linux/amd64
+          push: true
+          tags: |
+            ${{ steps.meta.outputs.image_repo }}:${{ steps.meta.outputs.image_sha }}
+            ${{ steps.meta.outputs.image_repo }}:latest
+
+      - name: Authenticate to Azure via GitHub OIDC
+        uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Deploy to Azure Container Apps (Consumption plan)
+        id: deploy
+        run: |
+          IMAGE="${{ steps.meta.outputs.image_repo }}:${{ steps.meta.outputs.image_sha }}"
+          if az containerapp show --name "${{ env.ACA_APP }}" --resource-group "${{ env.RESOURCE_GROUP }}" >/dev/null 2>&1; then
+            az containerapp update \
+              --name "${{ env.ACA_APP }}" \
+              --resource-group "${{ env.RESOURCE_GROUP }}" \
+              --image "${IMAGE}" \
+              --cpu 0.5 \
+              --memory 1.0Gi \
+              --min-replicas 0 \
+              --max-replicas 2 \
+              --set-env-vars "PEDON_IMAGE_TAG=${{ steps.meta.outputs.image_sha }}" "PEDON_IMAGE_DIGEST=${{ steps.build.outputs.digest }}"
+          else
+            az containerapp create \
+              --name "${{ env.ACA_APP }}" \
+              --resource-group "${{ env.RESOURCE_GROUP }}" \
+              --environment "${{ env.ACA_ENV }}" \
+              --image "${IMAGE}" \
+              --ingress external \
+              --target-port 8080 \
+              --cpu 0.5 \
+              --memory 1.0Gi \
+              --min-replicas 0 \
+              --max-replicas 2 \
+              --env-vars "PEDON_IMAGE_TAG=${{ steps.meta.outputs.image_sha }}" "PEDON_IMAGE_DIGEST=${{ steps.build.outputs.digest }}"
+          fi
+          FQDN=$(az containerapp show --name "${{ env.ACA_APP }}" --resource-group "${{ env.RESOURCE_GROUP }}" --query "properties.configuration.ingress.fqdn" -o tsv)
+          REVISION=$(az containerapp show --name "${{ env.ACA_APP }}" --resource-group "${{ env.RESOURCE_GROUP }}" --query "properties.latestRevisionName" -o tsv)
+          echo "url=https://${FQDN}" >> "$GITHUB_OUTPUT"
+          echo "revision=${REVISION}" >> "$GITHUB_OUTPUT"
+
+      - name: Run Azure Container Apps HTTPS smoke test
+        run: |
+          for i in $(seq 1 12); do
+            if curl -fsS "${{ steps.deploy.outputs.url }}/ready" >/dev/null; then
+              break
+            fi
+            sleep 5
+          done
+          python scripts/smoke_test.py --base-url "${{ steps.deploy.outputs.url }}"
+
+      - name: Report deployed revision, digest, and model version
+        run: |
+          MODEL_INFO=$(curl -fsS "${{ steps.deploy.outputs.url }}/model/info")
+          MODEL_VER=$(echo "$MODEL_INFO" | python -c "import sys, json; d=json.load(sys.stdin); print(f\"{d['model_name']} v{d['model_version']}\")")
+          echo "### PEDON-09 Azure Container Apps Deployment" >> "$GITHUB_STEP_SUMMARY"
+          echo "- **Service URL:** ${{ steps.deploy.outputs.url }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "- **Revision:** \`${{ steps.deploy.outputs.revision }}\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "- **Image Digest:** \`${{ steps.build.outputs.digest }}\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "- **Model:** \`${MODEL_VER}\`" >> "$GITHUB_STEP_SUMMARY"
