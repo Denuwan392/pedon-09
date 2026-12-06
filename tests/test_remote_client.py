@@ -127,9 +127,9 @@ def test_streamlit_remote_mode_integration(monkeypatch) -> None:
 
     app = AppTest.from_file(str(ROOT / "app/streamlit_app.py"), default_timeout=30).run()
     assert not app.exception
-    assert any("Remote Cloud Run API" in md.value for md in app.sidebar.markdown)
+    assert any("Remote Cloud API" in md.value for md in app.sidebar.markdown)
 
     app.sidebar.radio[0].set_value("Soil carbon prediction").run()
     app.button[0].click().run()
     assert not app.exception
-    assert "via remote Cloud Run API" in app.success[0].value
+    assert "via remote Cloud API" in app.success[0].value

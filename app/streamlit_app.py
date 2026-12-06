@@ -75,7 +75,7 @@ page = st.sidebar.radio("Research workspace", ["Overview", "Soil carbon predicti
                                                 "Global model insights", "Model evaluation", "Dataset explorer", "About and methodology"])
 api_url = resolve_api_url(getattr(st, "secrets", None))
 if api_url:
-    st.sidebar.markdown("**Inference mode:** Remote Cloud Run API")
+    st.sidebar.markdown("**Inference mode:** Remote Cloud API")
     try:
         status_info = remote_service_status(api_url)
         st.sidebar.success(
@@ -132,7 +132,7 @@ elif page == "Soil carbon prediction":
             result = run_inference(values, api_url, pipeline, selection)
             st.session_state["prediction_result"] = result
             st.session_state["prediction_inputs"] = values
-            source_note = "via remote Cloud Run API" if api_url else "via local frozen artifact"
+            source_note = "via remote Cloud API" if api_url else "via local frozen artifact"
             st.success(f"Estimated topsoil total carbon: {result['prediction']:.3f}% ({source_note})")
             for warning in result["warnings"]:
                 st.warning(warning)

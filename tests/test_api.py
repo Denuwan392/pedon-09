@@ -70,6 +70,7 @@ def test_health_ready_and_metadata_endpoints() -> None:
     assert status == 200
     assert info["model_version"] == "1.0.0"
     assert info["features"] == FEATURES
+    assert info["cloud_platform"] in {"local", "azure-container-apps", "google-cloud-run"}
 
     status, metrics = _asgi_call("GET", "/model/metrics")
     assert status == 200
