@@ -5,4 +5,5 @@ scikit-learn==1.6.1
 interpret-core==0.6.10
 joblib==1.4.2
 plotly==6.0.1
+requests==2.34.2
 streamlit==1.45.1

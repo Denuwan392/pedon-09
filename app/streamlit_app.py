@@ -12,6 +12,7 @@ import streamlit as st
 REPOSITORY = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPOSITORY / "src"))
 from pedon09.inference import load_model, predict
+from pedon09.remote_client import fetch_remote_status, predict_remote, resolve_api_url
 from pedon09.settings import FEATURES, LABELS, UNITS, PROCESSED, REPORTS, MODELS
 
 st.set_page_config(page_title="PEDON-09 | Explainable Soil Carbon", page_icon=None, layout="wide")
@@ -57,10 +58,34 @@ def show_explanation(result: dict) -> None:
     st.caption("Base + feature effects + pairwise effects reconstructs the prediction to numerical precision. Contributions are percentage points of carbon concentration, not causal changes or carbon stocks.")
 
 
+@st.cache_data(ttl=60)
+def remote_service_status(api_url: str) -> dict:
+    return fetch_remote_status(api_url)
+
+
+def run_inference(values: dict, api_url: str | None, pipeline, selection: dict) -> dict:
+    if api_url:
+        return predict_remote(values, api_url)
+    return predict(values, pipeline, selection)
+
+
 st.title("PEDON-09")
 st.caption("EXPLAINABLE SOIL CARBON ESTIMATION  ·  CM3720, UNIVERSITY OF MORATUWA")
 page = st.sidebar.radio("Research workspace", ["Overview", "Soil carbon prediction", "Prediction explanation",
                                                 "Global model insights", "Model evaluation", "Dataset explorer", "About and methodology"])
+api_url = resolve_api_url(getattr(st, "secrets", None))
+if api_url:
+    st.sidebar.markdown("**Inference mode:** Remote Cloud Run API")
+    try:
+        status_info = remote_service_status(api_url)
+        st.sidebar.success(
+            f"API {status_info['status']} · {status_info['model_name']} v{status_info['model_version']} "
+            f"(rev `{status_info['deployment_revision']}`)"
+        )
+    except RuntimeError as error:
+        st.sidebar.error(f"Remote API unreachable: {error}")
+else:
+    st.sidebar.markdown("**Inference mode:** Local frozen artifact")
 st.sidebar.markdown("[Source code](https://github.com/Denuwan392/pedon-09) · [Original dataset](https://doi.org/10.17632/dnw2v82r8y.3)")
 st.sidebar.caption("Research prototype. Total carbon in 0–15 cm topsoil. Predictions do not replace laboratory measurements.")
 
@@ -104,10 +129,11 @@ elif page == "Soil carbon prediction":
         submitted = st.form_submit_button("Estimate carbon", type="primary")
     if submitted:
         try:
-            result = predict(values, pipeline, selection)
+            result = run_inference(values, api_url, pipeline, selection)
             st.session_state["prediction_result"] = result
             st.session_state["prediction_inputs"] = values
-            st.success(f"Estimated topsoil total carbon: {result['prediction']:.3f}%")
+            source_note = "via remote Cloud Run API" if api_url else "via local frozen artifact"
+            st.success(f"Estimated topsoil total carbon: {result['prediction']:.3f}% ({source_note})")
             for warning in result["warnings"]:
                 st.warning(warning)
             st.caption("Range checks do not detect every unfamiliar combination of inputs. No individual prediction interval is asserted.")
@@ -121,11 +147,15 @@ elif page == "Prediction explanation":
     st.header("Trace an individual estimate")
     result = st.session_state.get("prediction_result")
     if result is None:
-        result = predict(calibration.iloc[0][FEATURES].to_dict(), pipeline, selection)
-        st.info(f"Showing actual calibration example {calibration.iloc[0].sample_id}. Submit the prediction form to inspect your own inputs.")
+        try:
+            result = run_inference(calibration.iloc[0][FEATURES].to_dict(), api_url, pipeline, selection)
+            st.info(f"Showing actual calibration example {calibration.iloc[0].sample_id}. Submit the prediction form to inspect your own inputs.")
+            show_explanation(result)
+        except (ValueError, RuntimeError) as error:
+            st.error(str(error))
     else:
         st.caption("Showing the most recently submitted valid prediction.")
-    show_explanation(result)
+        show_explanation(result)
 
 elif page == "Global model insights":
     st.header("Environmental associations learned by the model")
