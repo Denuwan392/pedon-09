@@ -6,17 +6,18 @@ import sys
 import requests
 
 SL0001_PAYLOAD = {
-    "DEM_N": 417.0,
-    "Slope_d_N": 2.912909985,
-    "SAGA_WI_N": 14.37469959,
-    "Rainfal_N": 1200.400024,
-    "Temp_N": 25.43079948,
-    "Temp_Min_N": 21.15850067,
-    "Temp_Max_N": 29.73679924,
-    "VPD_N": 2.660170078,
-    "Modis_N": 0.425444007,
+    "DEM_N": 4.0,
+    "Slope_d_N": 0.143239,
+    "SAGA_WI_N": 13.8884001,
+    "Rainfal_N": 1231.349976,
+    "Temp_N": 28.0221996,
+    "Temp_Min_N": 25.1609001,
+    "Temp_Max_N": 30.8904991,
+    "VPD_N": 2.89889,
+    "Modis_N": 0.283243,
 }
 EXPECTED_SL0001_PREDICTION = 3.1876475663832786
+EXPECTED_MODEL_SHA256 = "31b939c58bb31f2fe5b60429d16c592c5f1b12eb6c417cf06d729d9d4598bb51"
 
 
 def run_smoke_test(base_url: str, timeout: float = 15.0) -> None:
@@ -30,11 +31,13 @@ def run_smoke_test(base_url: str, timeout: float = 15.0) -> None:
     ready.raise_for_status()
     ready_data = ready.json()
     assert ready_data["status"] == "ready", ready.text
+    assert ready_data["model_artifact_sha256"] == EXPECTED_MODEL_SHA256, ready_data
 
     info = requests.get(f"{base}/model/info", timeout=timeout)
     info.raise_for_status()
     info_data = info.json()
     assert info_data["model_name"] == "ebm_interactions_3", info.text
+    assert info_data["model_artifact_sha256"] == EXPECTED_MODEL_SHA256, info_data
 
     pred = requests.post(f"{base}/predict", json=SL0001_PAYLOAD, timeout=timeout)
     pred.raise_for_status()

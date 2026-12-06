@@ -76,7 +76,7 @@ Endpoints: `GET /health`, `GET /ready`, `GET /model/info`, `GET /model/metrics`,
 ```sh
 curl -sS -X POST http://127.0.0.1:8080/explain \
   -H "Content-Type: application/json" \
-  -d '{"DEM_N":417.0,"Slope_d_N":2.912909985,"SAGA_WI_N":14.37469959,"Rainfal_N":1200.400024,"Temp_N":25.43079948,"Temp_Min_N":21.15850067,"Temp_Max_N":29.73679924,"VPD_N":2.660170078,"Modis_N":0.425444007}'
+  -d '{"DEM_N":4.0,"Slope_d_N":0.143239,"SAGA_WI_N":13.8884001,"Rainfal_N":1231.349976,"Temp_N":28.0221996,"Temp_Min_N":25.1609001,"Temp_Max_N":30.8904991,"VPD_N":2.89889,"Modis_N":0.283243}'
 ```
 
 ---

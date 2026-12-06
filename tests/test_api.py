@@ -88,13 +88,23 @@ def test_health_ready_and_metadata_endpoints() -> None:
 
 
 def test_predict_and_explain_sl0001_regression() -> None:
+    import sys
+    from pedon09.settings import ROOT
+
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from smoke_test import EXPECTED_MODEL_SHA256, EXPECTED_SL0001_PREDICTION, SL0001_PAYLOAD
+
+    _, selection = load_model()
+    assert selection["selected_model_sha256"] == EXPECTED_MODEL_SHA256
+
     calibration = load_split("calibration")
     sl0001 = calibration.loc[calibration["sample_id"] == "SL-0001", FEATURES].iloc[0].to_dict()
     payload = {k: float(v) for k, v in sl0001.items()}
+    assert payload == pytest.approx(SL0001_PAYLOAD, rel=1e-12, abs=1e-12)
 
     status, pred_data = _asgi_call("POST", "/predict", payload)
     assert status == 200
-    assert pred_data["prediction"] == pytest.approx(3.1876475663832786, abs=1e-6)
+    assert pred_data["prediction"] == pytest.approx(EXPECTED_SL0001_PREDICTION, abs=1e-6)
     assert pred_data["warnings"] == []
     assert pred_data["request_id"]
 

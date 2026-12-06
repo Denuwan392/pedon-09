@@ -31,10 +31,16 @@ jobs:
           docker build -f Dockerfile.api -t pedon-09-api:ci .
           docker run -d --rm --name pedon09-ci-api -p 127.0.0.1:8080:8080 pedon-09-api:ci
           trap "docker stop pedon09-ci-api || true" EXIT
+          READY=0
           for i in $(seq 1 30); do
             if curl -fsS http://127.0.0.1:8080/ready >/dev/null; then
+              READY=1
               break
             fi
             sleep 1
           done
+          if [ "$READY" -ne 1 ]; then
+            docker logs pedon09-ci-api || true
+            exit 1
+          fi
           python scripts/smoke_test.py --base-url http://127.0.0.1:8080
