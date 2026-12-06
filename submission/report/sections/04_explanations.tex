@@ -1,0 +1,19 @@
+\section{Native model explanations}
+The explanation mechanism is the model itself: predictions decompose into the terms in \cref{eq:ebm}, without SHAP or a surrogate. Four views answer different questions. \emph{Global term importance} summarizes mean absolute contribution across calibration observations. \emph{Feature response functions} show the contribution assigned to each input bin. \emph{Interaction surfaces} show additional joint contributions beyond main effects. \emph{Local contributions} evaluate every learned term at one observation. None of these establishes environmental causality.
+\begin{figure}[htbp]\centering\includegraphics[width=.94\linewidth]{importance.pdf}
+\caption{Native global importance across calibration observations. Green denotes univariate terms and brown denotes pairwise terms. Importance measures magnitude, not direction. Correlated variables can share or redistribute attribution.}\label{fig:importance}
+\end{figure}
+Rainfall has the largest mean absolute contribution (0.4747\,pp), followed by elevation (0.3036\,pp), maximum temperature (0.2378\,pp) and mean temperature (0.2343\,pp). The selected interaction terms are elevation--mean temperature, rainfall--minimum temperature and rainfall--VPD. Their magnitudes describe learned model associations, not isolated physical mechanisms.
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth]{effects.pdf}
+\caption{Two learned univariate functions exported from the frozen model's recorded effect arrays. These piecewise functions are additive contributions, not standalone carbon predictions. No causal or extrapolation interpretation is warranted.}\label{fig:effects}
+\end{figure}
+\Cref{fig:effects} illustrates nonlinear effects. Every prediction still includes the other features and interactions. In particular, severe temperature redundancy means that apparently different marginal contributions can compensate for one another. The global ordering should not be read as a stable ranking of physical drivers under a different sample or feature set.
+
+For the genuine calibration example SL-0001, the stored intercept is 2.413153153\%, the sum of nine main effects is 0.486324879\,pp and the sum of three interaction effects is 0.288169535\,pp. Therefore
+\begin{equation}
+2.413153153+0.486324879+0.288169535=3.187647567\%.
+\end{equation}
+The last decimal reflects display rounding; full-precision values reconstruct 3.1876475663832786\%. \Cref{fig:local} shows every term. The stored check over all 888 calibration predictions has maximum absolute reconstruction error $2.66\times10^{-15}$, below the $10^{-10}$ tolerance. This verifies decomposition arithmetic, not prediction accuracy at that observation.
+\begin{figure}[!t]\centering\includegraphics[width=.97\linewidth]{local.pdf}
+\caption{SL-0001 native additive decomposition. The intercept and final prediction are concentrations (\%); signed increments are percentage points. Green increments increase and brown increments decrease the cumulative prediction. All twelve effects are retained.}\label{fig:local}
+\end{figure}

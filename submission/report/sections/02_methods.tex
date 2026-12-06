@@ -1,0 +1,27 @@
+\section{Exploratory analysis and experimental design}
+Calibration carbon spans 0.30--17.85\%, with median 2.03\% and skewness 3.38 (\cref{fig:eda}). Rainfall--carbon Pearson correlation is approximately 0.64. Temperature variables exhibit severe redundancy: recorded variance inflation factors are 13,211 for mean, 4,206 for minimum and 3,305 for maximum temperature. Pairwise correlation alone does not fully characterize this multivariate dependence. It complicates both linear coefficient interpretation and allocation of EBM effects among correlated inputs.
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{eda.pdf}
+\caption{Calibration-only exploratory analysis ($n=888$). The long carbon tail motivates explicit residual diagnostics; the temperature correlations motivate the prespecified redundancy experiment. No outliers were deleted.}\label{fig:eda}
+\end{figure}
+
+All models use identical five-fold GroupKFold partitions over 108 coordinate blocks. A block is defined by $b_i=(\lfloor X_i/25000\rfloor,\lfloor Y_i/25000\rfloor)$ in the original coordinate plane. Whole blocks remain within a fold. This reduces some proximity leakage compared with unrestricted random splitting, but does not establish spatial independence: the CRS is unverified, no buffer separates adjacent blocks, and block width has no confirmed physical unit. Structured validation should reflect the intended prediction task \citep{roberts}.
+
+Preprocessing and estimator fitting occur separately inside every training fold. Candidate selection uses mean fold RMSE, with MAE as a tie-breaker. The folds are not nested, so the winning CV estimate may be optimistic. Model selection was frozen before independent evaluation; the selected finalists were fitted on all 888 calibration observations and evaluated once in the final evaluation stage. Independent targets did not determine transformations, features, configurations or stopping rules.
+
+The baselines are the training-mean DummyRegressor, ordinary Linear Regression, and a fixed Random Forest with 300 trees, minimum leaf size 2 and all features eligible at each split. Random Forest received no hyperparameter search. The comparison therefore concerns this particular baseline, not an optimally tuned forest. CPU-compatible implementations use seed 42.
+
+\section{Explainable Boosting Machine methodology}
+Generalized additive models represent a response through a sum of learned feature functions \citep{hastie}. EBM extends this interpretable form with boosted, binned feature functions and optional selected interactions \citep{lou,nori}. For identity-link regression with nine inputs, the deployed model is
+\begin{equation}\label{eq:ebm}
+\widehat{y}(\mathbf{x})=\beta_0+\sum_{j=1}^{9}f_j(x_j)+\sum_{(j,k)\in\mathcal{S}}f_{jk}(x_j,x_k),\qquad |\mathcal{S}|=3.
+\end{equation}
+Here $\beta_0$ is the intercept, $f_j$ a univariate contribution and $f_{jk}$ a pairwise contribution. There is no inverse-logit transformation: the summed score directly estimates concentration. A corresponding empirical squared-error objective is
+\begin{equation}\label{eq:loss}
+\mathcal{L}=\frac{1}{n}\sum_{i=1}^{n}\left[y_i-\widehat{y}(\mathbf{x}_i)\right]^2.
+\end{equation}
+RMSE is the square root of this quantity; the saved estimator specifies \code{objective='rmse'}. Under squared error, negative gradients are proportional to residual errors. Boosting fits small tree updates to these errors and adds them with learning-rate shrinkage \citep{friedman}. Binning discretizes numeric inputs to control function resolution. Cyclic boosting considers terms in sequence; the fitted InterpretML 0.6.10 configuration also uses greedy term selection (\code{greedy\_ratio=10}, \code{cyclic\_progress=False}) and initial smoothing. It is not an exclusively round-robin algorithm \citep{interpret}. Four outer bags average fitted functions; inner bagging is disabled. Internal early stopping reserves 15\% of each training partition and is not spatially grouped.
+
+The bounded search comprises an initial EBM, two additive variants, three interaction variants and one prespecified reduced-temperature candidate (seven EBM configurations in total). InterpretML automatically selects interaction pairs within fitting; the held-out evaluation set is not used to choose them. The selected \code{ebm\_interactions\_3} has learning rate 0.04, 128 main-effect bins, 32 interaction bins per input, at most three leaves, minimum leaf size 12, three interactions, four outer bags and a maximum of 3,000 rounds. Initial smoothing uses 200 main-effect and 100 interaction rounds; early-stopping patience is 100 rounds.
+
+The selected mean CV RMSE is 1.0681\,pp. Removing minimum and maximum temperature gives 1.0874\,pp, so all nine inputs are retained. This experiment evaluates one redundant-feature reduction, not a comprehensive feature-subset search. Additive and interaction candidates differ in other hyperparameters as well; their performance difference cannot isolate the effect of interactions alone.

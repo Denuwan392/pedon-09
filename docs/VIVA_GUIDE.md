@@ -234,39 +234,95 @@ management, non-nested tuning and the fixed Random Forest comparator. The 3.30%
 RMSE improvement is modest. It is evidence of competitiveness in this experiment,
 not universal superiority or statistical significance.
 
-## 12. MLOps and software architecture
+## 12. MLOps, versioning and backend serving
 
 Read the code in this order: `data.py`, `preprocessing.py`, `train.py`,
-`evaluate.py`, `inference.py`, `explain.py`, then `app/streamlit_app.py`.
-Settings and feature order live in `settings.py` and the TOML configuration.
+`evaluate.py`, `inference.py`, `explain.py`, then `api.py`. Settings and feature
+order live in `settings.py` and `configs/default.toml`.
 
-MLflow experiment PEDON-09 logs parameters, dataset/code hashes, run IDs, metrics
-and artifacts. A Git hash is provenance, but a run may occur with uncommitted
-code; the training-code checksum provides additional traceability. Portable
-metrics and manifests are tracked even when local MLflow files are not.
+**Offline training vs. online inference:** Model training, grouped CV, and
+evaluation run offline and produce frozen artifacts (`models/selected_ebm.joblib`,
+`models/selection.json`, `models/release.json`). The online serving container
+never retrains on startup or per request; it loads the frozen pipeline once and
+serves deterministic predictions and native explanations. `PEDON_OUTPUT_DIR`
+isolates any new reproduction from the frozen experiment.
 
-Joblib stores fitted preprocessing and the estimator together. The application
-verifies the selected artifact checksum and caches loading. It never retrains on
-startup. Only trusted serialized models should be loaded. Tests validate source
-preservation, grouping, preprocessing, invalid inputs, feature order, model
-loading, reconstruction and all app sections. GitHub Actions runs them on Linux.
+**MLflow and model versioning:** MLflow experiment `PEDON-09` logs parameters,
+dataset/code hashes, run IDs, metrics, and artifacts across all 10 candidate
+runs. Because a Git commit hash can be recorded with uncommitted local edits,
+`training_manifest.json` also records code and dataset checksums. Model
+`ebm_interactions_3` is released as version `1.0.0` with input-schema version
+`1.0.0`. At startup, the FastAPI lifespan handler verifies the SHA-256 checksum
+of `selected_ebm.joblib` (`31b939c5...`) against `selection.json` before
+reporting `/ready`. Checksums detect accidental file corruption or mismatch;
+only trusted serialized models should be loaded with `joblib`.
 
-`PEDON_OUTPUT_DIR` isolates a new reproduction from the frozen experiment. Do not
-overwrite the existing reproduction directory. No new model training is needed
-for the presentation or application demo.
+**FastAPI and Docker:** `src/pedon09/api.py` exposes `/health`, `/ready`,
+`/model/info`, `/model/metrics`, `/model/importance`, `/predict`, and `/explain`
+with Pydantic validation (rejecting missing/non-finite inputs and inconsistent
+temperature ordering `Temp_Min_N <= Temp_N <= Temp_Max_N`, while surfacing
+out-of-range warnings) and interactive OpenAPI/Swagger docs at `/docs`.
+`Dockerfile.api` packages Python 3.11, pinned serving dependencies (excluding
+training/plotting libraries), and the frozen model as a non-root user on Linux
+AMD64 (`linux/amd64`).
 
-## 13. Application and deployment
+**Automated testing:** `pytest` runs 25 backend tests covering source
+preservation, spatial grouping, preprocessing, invalid inputs, feature order,
+model loading, SHA-256 verification, explanation reconstruction, and FastAPI
+endpoints.
 
-The seven sections are Overview, Soil carbon prediction, Prediction explanation,
-Global model insights, Model evaluation, Dataset explorer, and About/methodology.
-Inputs use verified labels/units and actual calibration defaults. Missing/nonfinite
-values and inconsistent temperature ordering are rejected. Out-of-range values
-trigger warnings, but in-range combinations may still be out of distribution.
+## 13. Cloud CI/CD, Azure Container Apps and React/Vercel frontend
 
-Local command: `streamlit run app/streamlit_app.py` after activating `.venv`.
-Cloud settings: Denuwan392/pedon-09, main, app/streamlit_app.py, Python 3.11.
-No secrets or generative AI APIs are required. Use the exact verified status in
-`docs/DEPLOYMENT.md`; a working local app is not proof of public deployment.
+**GitHub Actions CI/CD and GHCR:** `.github/workflows/tests.yml` runs `pip check`,
+model SHA-256 verification, all 25 `pytest` tests, and a `Dockerfile.api` build
+and smoke test on every push/PR. `.github/workflows/deploy-azure.yml` builds and
+pushes the `linux/amd64` container image to GitHub Container Registry
+(`ghcr.io/denuwan392/pedon-09-api`) tagged by commit SHA and `latest`, then
+updates Azure Container Apps and runs `scripts/smoke_test.py`.
+
+**Entra ID, RBAC and GitHub OIDC:** Deployment authentication uses keyless
+GitHub OpenID Connect (`azure/login@v2`) instead of long-lived Azure client
+secrets. A Microsoft Entra ID app registration (`pedon09-github-oidc`) has a
+federated credential bound to `repo:Denuwan392/pedon-09:environment:production`
+and `Contributor` RBAC scoped strictly to resource group `rg-pedon09`. OIDC
+secures the CI/CD deployment pipeline; the deployed inference API itself is
+publicly accessible without end-user Entra tokens.
+
+**Azure Container Apps (East Asia):** The production API (`pedon-09-api`) runs
+in environment `pedon09-env` in **East Asia** on the Consumption plan (0.5 vCPU,
+1.0 GiB memory, 0–2 replicas). Scale-to-zero saves student credits when idle but
+introduces cold-start latency on the first request after inactivity. Production
+API: `https://pedon-09-api.victorioussand-63374a30.eastasia.azurecontainerapps.io`
+(Swagger at `/docs`; verified deployment run `47645109214`). Older GCP Cloud Run
+and Southeast Asia references were historical plans, not the active deployment.
+
+**React frontend and Vercel hosting:** The web interface (`frontend/`) is built
+with React, TypeScript, Vite, Tailwind CSS, Recharts, Zod, and TanStack Query.
+Because the Azure FastAPI service does not emit browser CORS headers,
+`frontend/vercel.json` defines explicit same-origin rewrites for the seven `/api/*`
+routes to the Azure Container Apps backend. Local browser integration with the
+live Azure backend has been tested; public Vercel deployment remains pending
+final verification. (The earlier `app/streamlit_app.py` remains a local research
+demo option.)
+
+**Monitoring limitations:** Structured JSON logs capture request IDs, model
+version, endpoint, status, duration, and out-of-distribution warnings for Azure
+Log Analytics. However, operational logs cannot measure predictive accuracy or
+concept drift in production without new laboratory `TC1` measurements, and
+automated retraining is not implemented.
+
+**Engineering challenges resolved during deployment:**
+- *Docker CI fixture mismatch:* An initial smoke-test reference prediction
+  fixture did not match the frozen model's exact output (`3.187648%` for
+  `SL-0001`), failing Docker CI until corrected to the frozen artifact value.
+- *Azure regional capacity:* Azure for Students subscription restrictions
+  prevented deploying in `southeastasia`, requiring fallback to `eastasia`.
+- *OIDC federated-subject mismatch:* Azure login failed until the Entra ID
+  federated credential `subject` matched the GitHub `production` environment
+  (`repo:Denuwan392/pedon-09:environment:production`).
+- *Browser CORS and frontend build:* Same-origin Vercel rewrites (`vercel.json`)
+  avoid opening wildcard CORS on the backend, and pinning Node 22 LTS with a
+  clean lockfile addresses Vercel dependency resolution.
 
 ## 14. Likely questions and concise answers
 
@@ -276,13 +332,13 @@ pairwise functions and exact local decomposition.
 **What is novel here?** The project-specific empirical application and reproducible
 workflow. The algorithm and dataset are established resources.
 
-**Why not deep learning?** This small tabular dataset and the interpretability
-objective make EBM and conventional regressors suitable; no claim is made that
-deep learning could never work.
+**Why not deep learning?** This small tabular dataset (888 calibration rows) and
+the interpretability objective make EBM and conventional regressors suitable; no
+claim is made that deep learning could never work.
 
 **Did EBM win?** It has the lowest independent RMSE among the tested finalists,
-but the gain over the fixed Random Forest is small and the initial EBM has
-slightly better MAE. No general superiority claim is justified.
+but the gain over the fixed Random Forest is small (3.30%) and the initial EBM
+has slightly better MAE. No general superiority claim is justified.
 
 **Why is CV RMSE lower than holdout RMSE?** Different sample composition and
 extreme observations can affect error, and selection uses the CV folds. The two
@@ -298,6 +354,20 @@ artificially improve results.
 **Does importance imply environmental causation?** No. Observational sampling,
 confounding and correlated inputs prevent that interpretation.
 
+**How does the serving container guarantee model integrity?** It never trains at
+runtime; it loads the frozen `selected_ebm.joblib` once at startup and verifies
+its SHA-256 hash against `models/selection.json` before `/ready` returns 200.
+
+**Why use GitHub OIDC instead of an Azure client secret?** OIDC issues
+short-lived tokens per workflow run to a specific repo/environment subject,
+eliminating stored permanent credentials, while resource-group-scoped RBAC
+limits blast radius to `rg-pedon09`.
+
+**Why does scale-to-zero matter and what can monitoring not tell you?**
+`min-replicas: 0` avoids idle compute charges on Azure for Students at the cost
+of cold starts. Operational logs track latency, errors, and OOD warnings, but
+cannot measure prediction accuracy without new laboratory `TC1` ground truth.
+
 **How would you improve the study?** Confirm CRS and VPD provenance, use buffered
 spatial validation, tune comparators fairly, assess explanation stability and
 collect fresh external/high-carbon observations. Do not tune against this holdout.
@@ -308,11 +378,14 @@ a calibrated applicability guarantee or individual prediction interval.
 
 ## 15. Five-minute demonstration and study order
 
-Rehearse with `docs/PRESENTATION_NOTES.md`. Start from the README and dataset
-card, then trace data and validation code. Learn the EBM equation and selected
-parameters. Explain the comparison table and high-carbon residuals. Reconstruct
-SL-0001 with the app. Finish with MLOps and limitations. Be ready to open actual
-metrics, selection manifest and tests rather than relying only on slide claims.
+Rehearse with `submission/presentation/speaker_notes.md` (300 seconds across
+8 slides). Start from the problem and dataset provenance, then trace grouped CV
+and leakage prevention. Learn the EBM equation and selected parameters. Explain
+the comparison table and high-carbon residuals. Reconstruct `SL-0001` (`3.188%`,
+exact `3.187648%`) via `/explain` or the React/Swagger UI. Finish with the
+GitHub Actions → GHCR → Azure Container Apps OIDC pipeline, monitoring limits,
+and scientific limitations. Be ready to open actual metrics, `selection.json`,
+and `pytest` results rather than relying only on slide claims.
 
 Core references: dataset DOI 10.17632/dnw2v82r8y.3; original article DOI
 10.1016/j.geodrs.2023.e00745; Nori et al. (2019), arXiv:1909.09223;

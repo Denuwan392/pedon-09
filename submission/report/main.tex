@@ -1,0 +1,59 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=23mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,siunitx,tabularx}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{forest}{HTML}{28553F}
+\usepackage{fancyhdr,titlesec,caption,float,placeins}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{url}
+\usepackage[colorlinks=true,linkcolor=forest,citecolor=forest,urlcolor=forest,breaklinks=true]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit}
+\graphicspath{{figures/}}
+\captionsetup{font=small,labelfont=bf,skip=5pt}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{2pt}
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+\titleformat{\section}{\large\bfseries\color{forest}}{\thesection}{.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{.6em}{}
+\titlespacing*{\section}{0pt}{12pt}{5pt}
+\titlespacing*{\subsection}{0pt}{8pt}{4pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small PEDON-09}\fancyhead[R]{\small CM3720 -- Machine Learning}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\topfraction}{.9}
+\renewcommand{\bottomfraction}{.85}
+\renewcommand{\textfraction}{.1}
+\renewcommand{\floatpagefraction}{.8}
+\newcommand{\pp}{\textnormal{pp}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\input{metadata}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Explainable Estimation of Topsoil Carbon Concentration in Sri Lankan Paddy Ecosystems Using Explainable Boosting Machines\par}
+\vspace{8pt}
+{\large\ReportAuthor}\par
+{\small Faculty of Information Technology, University of Moratuwa\\CM3720 -- Machine Learning\quad\textbullet\quad Individual research project\\6 December 2026}
+\end{center}
+\vspace{-4pt}
+\begin{abstract}
+Environmental models can estimate soil carbon where laboratory observations are sparse, but useful predictions also require transparent interpretation and reproducible evaluation. PEDON-09 applies an Explainable Boosting Machine (EBM) to nine environmental covariates from Sri Lankan paddy soils. The original 888 calibration and 99 independent evaluation observations are preserved. Five-fold coordinate-block cross-validation selects among seven EBM configurations; dummy, linear and fixed Random Forest regressors provide comparators. The selected EBM achieves independent RMSE of 1.3733 percentage points, MAE of 0.8523 percentage points and $R^2=0.6106$. Its RMSE is 3.30\% below the tested Random Forest, a modest difference that does not establish statistical superiority. Native additive explanations reconstruct predictions exactly and identify rainfall as the largest global term. Severe temperature multicollinearity, high-carbon underestimation and unverified coordinate metadata qualify interpretation. A versioned, checksum-validated model now serves predictions through FastAPI on Azure Container Apps with automated deployment and smoke tests. The contribution is an interpretable environmental modelling study with a reproducible research-to-serving workflow, rather than a new algorithm or evidence of causal environmental effects.
+\end{abstract}
+\noindent\textbf{Keywords:} total soil carbon; paddy ecosystems; explainable boosting; grouped validation; native interpretability; MLOps.
+\input{sections/01_context}
+\input{sections/02_methods}
+\input{sections/03_results}
+\input{sections/04_explanations}
+\input{sections/05_mlops}
+\input{sections/06_conclusion}
+\FloatBarrier
+\setlength{\bibsep}{4pt}
+\bibliographystyle{unsrtnat}
+{\small\bibliography{references}}
+\end{document}

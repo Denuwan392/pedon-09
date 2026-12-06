@@ -1,0 +1,318 @@
+{
+  "metrics": [
+    {
+      "model": "dummy",
+      "mae": 1.203863863863864,
+      "mse": 4.9009065025713685,
+      "rmse": 2.213799110707963,
+      "r2": -0.0118500323021202,
+      "median_ae": 0.7731531531531532,
+      "mean_signed_error": -0.2395741195741196,
+      "mae_ci_low": 0.8281654316177252,
+      "mae_ci_high": 1.7518253356511857,
+      "rmse_ci_low": 1.1724211653512102,
+      "rmse_ci_high": 3.352736325872692,
+      "fit_seconds": 0.0026132499915547,
+      "inference_ms_median": 1.179478997073602,
+      "artifact_bytes": 1485,
+      "cv_mae_mean": 1.0618652651954774,
+      "cv_mae_std": 0.1534426271845245,
+      "cv_rmse_mean": 1.646425813617332,
+      "cv_rmse_std": 0.3710240787367389,
+      "cv_r2_mean": -0.0597034962152817,
+      "cv_r2_std": 0.0689841120495566,
+      "cv_fit_seconds_mean": 0.0026575836003758,
+      "cv_fit_seconds_std": 0.001179696947364,
+      "oof_mae": 1.0619884572574,
+      "oof_mse": 2.821397330081616,
+      "oof_rmse": 1.6797015598259162,
+      "oof_r2": -0.0177814153900008,
+      "oof_median_ae": 0.7766703116023851,
+      "oof_mean_signed_error": -6.734457759587324e-05
+    },
+    {
+      "model": "linear",
+      "mae": 0.8578337968190255,
+      "mse": 2.192472610382149,
+      "rmse": 1.4807000406504178,
+      "r2": 0.5473381341854348,
+      "median_ae": 0.5852381139970393,
+      "mean_signed_error": -0.1069004357809159,
+      "mae_ci_low": 0.6139369046317923,
+      "mae_ci_high": 1.186459135857994,
+      "rmse_ci_low": 0.7983644151644119,
+      "rmse_ci_high": 2.2475979049573023,
+      "fit_seconds": 0.0034520409972174,
+      "inference_ms_median": 1.6724369997973554,
+      "artifact_bytes": 2109,
+      "cv_mae_mean": 0.7622827347361405,
+      "cv_mae_std": 0.0774875761404495,
+      "cv_rmse_mean": 1.122771400377197,
+      "cv_rmse_std": 0.2029620473176559,
+      "cv_r2_mean": 0.4846396531729112,
+      "cv_r2_std": 0.1378927574013483,
+      "cv_fit_seconds_mean": 0.0035364334005862,
+      "cv_fit_seconds_std": 0.000911548988127,
+      "oof_mae": 0.7622708951766987,
+      "oof_mse": 1.293476023830074,
+      "oof_rmse": 1.137310873873135,
+      "oof_r2": 0.5333957949592585,
+      "oof_median_ae": 0.565210873543084,
+      "oof_mean_signed_error": 0.0035855852736069
+    },
+    {
+      "model": "random_forest",
+      "mae": 0.8654263259215533,
+      "mse": 2.0167543059218316,
+      "rmse": 1.420124750126492,
+      "r2": 0.5836172535587505,
+      "median_ae": 0.5521591137566144,
+      "mean_signed_error": 0.0634787138945977,
+      "mae_ci_low": 0.631293516141789,
+      "mae_ci_high": 1.1898186124827357,
+      "rmse_ci_low": 0.8017303114517595,
+      "rmse_ci_high": 2.088205149070328,
+      "fit_seconds": 0.6165169580053771,
+      "inference_ms_median": 28.316291500232182,
+      "artifact_bytes": 3200509,
+      "cv_mae_mean": 0.7406781424547413,
+      "cv_mae_std": 0.1308979632235666,
+      "cv_rmse_mean": 1.12077355862882,
+      "cv_rmse_std": 0.2573720367862947,
+      "cv_r2_mean": 0.4722933180106677,
+      "cv_r2_std": 0.2061794947725354,
+      "cv_fit_seconds_mean": 0.5987809416023083,
+      "cv_fit_seconds_std": 0.1681647361834084,
+      "oof_mae": 0.7407649434478603,
+      "oof_mse": 1.3093523426327052,
+      "oof_rmse": 1.144269348812903,
+      "oof_r2": 0.5276686249326046,
+      "oof_median_ae": 0.5121182804232816,
+      "oof_mean_signed_error": 0.0714364982035814
+    },
+    {
+      "model": "ebm_initial",
+      "mae": 0.8508514969009107,
+      "mse": 1.8880427360917769,
+      "rmse": 1.3740606740940433,
+      "r2": 0.6101912773688081,
+      "median_ae": 0.5562781069830545,
+      "mean_signed_error": -0.0237413825514162,
+      "mae_ci_low": 0.6349988568289284,
+      "mae_ci_high": 1.1641245834235772,
+      "rmse_ci_low": 0.815562951918917,
+      "rmse_ci_high": 2.0181992200279075,
+      "fit_seconds": 0.24558087499463,
+      "inference_ms_median": 1.2890209909528494,
+      "artifact_bytes": 207045,
+      "cv_mae_mean": 0.7321947707670862,
+      "cv_mae_std": 0.0950453734060572,
+      "cv_rmse_mean": 1.088762509631789,
+      "cv_rmse_std": 0.2003827619505202,
+      "cv_r2_mean": 0.5082789219233429,
+      "cv_r2_std": 0.1517719830958919,
+      "cv_fit_seconds_mean": 0.7711099415988428,
+      "cv_fit_seconds_std": 0.8223119357325224,
+      "oof_mae": 0.7321697712499372,
+      "oof_mse": 1.217261070940765,
+      "oof_rmse": 1.1032955501318606,
+      "oof_r2": 0.5608893215882496,
+      "oof_median_ae": 0.5357503691172809,
+      "oof_mean_signed_error": -0.0186742264192282
+    },
+    {
+      "model": "ebm_additive_1",
+      "mae": 0.8573580467219107,
+      "mse": 2.1864253530764604,
+      "rmse": 1.4786566041770686,
+      "r2": 0.5485866618806458,
+      "median_ae": 0.621554386094316,
+      "mean_signed_error": -0.0700162117877684,
+      "mae_ci_low": 0.62279593451934,
+      "mae_ci_high": 1.1915072483044584,
+      "rmse_ci_low": 0.8033264804707833,
+      "rmse_ci_high": 2.2544558190288257,
+      "fit_seconds": 0.1494850419985596,
+      "inference_ms_median": 1.299166506214533,
+      "artifact_bytes": 58934,
+      "cv_mae_mean": 0.75326508127541,
+      "cv_mae_std": 0.0916818596590268,
+      "cv_rmse_mean": 1.10226747568321,
+      "cv_rmse_std": 0.1993169412176168,
+      "cv_r2_mean": 0.5043146383619509,
+      "cv_r2_std": 0.124276955312768,
+      "cv_fit_seconds_mean": 0.1992691002000356,
+      "cv_fit_seconds_std": 0.0793988739226559,
+      "oof_mae": 0.7532300770529138,
+      "oof_mse": 1.2465187313772486,
+      "oof_rmse": 1.1164760326031404,
+      "oof_r2": 0.5503350112355199,
+      "oof_median_ae": 0.5896343508151096,
+      "oof_mean_signed_error": 0.0079458585907661
+    },
+    {
+      "model": "ebm_interactions_3",
+      "mae": 0.8523126091924954,
+      "mse": 1.88589352206509,
+      "rmse": 1.3732783847658456,
+      "r2": 0.6106350079890894,
+      "median_ae": 0.5302409287782335,
+      "mean_signed_error": -0.0153339765688779,
+      "mae_ci_low": 0.6458929732046174,
+      "mae_ci_high": 1.1638951799936683,
+      "rmse_ci_low": 0.8191732782999808,
+      "rmse_ci_high": 2.030066661134544,
+      "fit_seconds": 0.4000806669937446,
+      "inference_ms_median": 1.3741670045419596,
+      "artifact_bytes": 192839,
+      "cv_mae_mean": 0.7256862185905687,
+      "cv_mae_std": 0.0637861962948437,
+      "cv_rmse_mean": 1.0681198584880722,
+      "cv_rmse_std": 0.161263838841268,
+      "cv_r2_mean": 0.5233962653045612,
+      "cv_r2_std": 0.1534554866012436,
+      "cv_fit_seconds_mean": 0.3947581417975015,
+      "cv_fit_seconds_std": 0.1885713336769742,
+      "oof_mae": 0.725674515118376,
+      "oof_mse": 1.1614784007764776,
+      "oof_rmse": 1.0777190732173565,
+      "oof_r2": 0.5810121750370403,
+      "oof_median_ae": 0.5160182786266416,
+      "oof_mean_signed_error": 0.0173697583826084
+    }
+  ],
+  "importance": [
+    {
+      "term": "DEM_N",
+      "importance": 0.3035815777440108,
+      "kind": "feature"
+    },
+    {
+      "term": "Slope_d_N",
+      "importance": 0.0539701670045893,
+      "kind": "feature"
+    },
+    {
+      "term": "SAGA_WI_N",
+      "importance": 0.0994991067861855,
+      "kind": "feature"
+    },
+    {
+      "term": "Rainfal_N",
+      "importance": 0.4746930637540603,
+      "kind": "feature"
+    },
+    {
+      "term": "Temp_N",
+      "importance": 0.2342660590419391,
+      "kind": "feature"
+    },
+    {
+      "term": "Temp_Min_N",
+      "importance": 0.1428347240196474,
+      "kind": "feature"
+    },
+    {
+      "term": "Temp_Max_N",
+      "importance": 0.2377580418811005,
+      "kind": "feature"
+    },
+    {
+      "term": "VPD_N",
+      "importance": 0.1082369197255967,
+      "kind": "feature"
+    },
+    {
+      "term": "Modis_N",
+      "importance": 0.1245385709459258,
+      "kind": "feature"
+    },
+    {
+      "term": "DEM_N & Temp_N",
+      "importance": 0.1189810245646538,
+      "kind": "interaction"
+    },
+    {
+      "term": "Rainfal_N & Temp_Min_N",
+      "importance": 0.0745135505028444,
+      "kind": "interaction"
+    },
+    {
+      "term": "Rainfal_N & VPD_N",
+      "importance": 0.0856867811096431,
+      "kind": "interaction"
+    }
+  ],
+  "local": {
+    "sample_id": "SL-0001",
+    "prediction": 3.1876475663832786,
+    "intercept": 2.413153153153153,
+    "reconstructed": 3.187647566383279,
+    "contributions": [
+      {
+        "term": "DEM_N",
+        "contribution": 0.5508390355450092,
+        "kind": "feature"
+      },
+      {
+        "term": "Slope_d_N",
+        "contribution": -0.004281918483492537,
+        "kind": "feature"
+      },
+      {
+        "term": "SAGA_WI_N",
+        "contribution": 0.16131027420058844,
+        "kind": "feature"
+      },
+      {
+        "term": "Rainfal_N",
+        "contribution": -0.3425398207513334,
+        "kind": "feature"
+      },
+      {
+        "term": "Temp_N",
+        "contribution": -0.2747819461025164,
+        "kind": "feature"
+      },
+      {
+        "term": "Temp_Min_N",
+        "contribution": 0.3470774783915964,
+        "kind": "feature"
+      },
+      {
+        "term": "Temp_Max_N",
+        "contribution": 0.019859680091049624,
+        "kind": "feature"
+      },
+      {
+        "term": "VPD_N",
+        "contribution": 0.06565118826353207,
+        "kind": "feature"
+      },
+      {
+        "term": "Modis_N",
+        "contribution": -0.036809092635189944,
+        "kind": "feature"
+      },
+      {
+        "term": "DEM_N & Temp_N",
+        "contribution": -0.05405571336006999,
+        "kind": "interaction"
+      },
+      {
+        "term": "Rainfal_N & Temp_Min_N",
+        "contribution": 0.18313456692155192,
+        "kind": "interaction"
+      },
+      {
+        "term": "Rainfal_N & VPD_N",
+        "contribution": 0.15909068114940036,
+        "kind": "interaction"
+      }
+    ],
+    "warnings": []
+  },
+  "api": "https://pedon-09-api.victorioussand-63374a30.eastasia.azurecontainerapps.io",
+  "frontend_url": null,
+  "frontend_status": "React + TypeScript frontend under development; Vercel deployment not verified."
+}

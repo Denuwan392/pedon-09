@@ -1,0 +1,22 @@
+\begin{tikzpicture}[font=\scriptsize,>=Latex,box/.style={draw=forest!65,rounded corners=1pt,fill=forest!4,minimum height=9mm,text width=22mm,align=center},flow/.style={->,draw=forest,thick}]
+\node[anchor=west,font=\small\bfseries,text=forest] at (-.1,1) {Offline research};
+\node[box] (data) at (1.2,0) {Original dataset\\888 / 99 split};
+\node[box,right=4mm of data] (prep) {Fold-local\\preprocessing};
+\node[box,right=4mm of prep] (cv) {Grouped CV\\and selection};
+\node[box,right=4mm of cv] (fit) {Final fitting\\and evaluation};
+\node[box,right=4mm of fit] (artifact) {Frozen model\\SHA-256 + version};
+\draw[flow] (data)--(prep);\draw[flow] (prep)--(cv);\draw[flow] (cv)--(fit);\draw[flow] (fit)--(artifact);
+\node[anchor=west,font=\small\bfseries,text=forest] at (-.1,-1.1) {Production delivery and serving};
+\node[box] (git) at (1.2,-2) {GitHub\\source + artifact};
+\node[box,right=4mm of git] (tests) {Automated CI\\tests};
+\node[box,right=4mm of tests] (docker) {Docker image\\and GHCR};
+\node[box,right=4mm of docker] (azure) {Azure Container\\Apps};
+\node[box,right=4mm of azure] (api) {FastAPI\\inference};
+\draw[flow] (git)--(tests);\draw[flow] (tests)--(docker);\draw[flow] (docker)--(azure);\draw[flow] (azure)--(api);
+\node[box] (oidc) at (8.2,-3.6) {GitHub OIDC\\Entra ID + RBAC};
+\draw[flow,dashed] (oidc.north)--(azure.south);
+\node[box] (web) at (13,-3.6) {React frontend\\in development};
+\draw[flow,dashed] (api.south)--(web.north);
+\node[box] (log) at (3.9,-3.6) {Structured logs\\Log Analytics};
+\draw[flow] (azure.south)--++(0,-.3)-|(log.north);
+\end{tikzpicture}

@@ -1,0 +1,32 @@
+\section{Introduction and research objectives}
+Sri Lankan paddy-growing environments span contrasting climatic and terrain conditions. Environmental covariates offer a way to estimate carbon concentration between laboratory measurements, while an interpretable model can expose the associations that drive an estimate. The original study investigated total carbon using Random Forest models and spatial applicability analysis \citep{soilpaper,dataset}. PEDON-09 evaluates an established EBM implementation in this setting. It does not reproduce the original study's full mapping or applicability workflow.
+
+The research questions are whether EBM is competitive with conventional regressors, which model terms contribute most strongly, and whether configurations with pairwise interactions generalize better than additive alternatives. The engineering objective is to make the frozen model reproducibly accessible through a validated application programming interface (API).
+
+The target is \emph{topsoil total carbon concentration} (\% dry soil mass), at 0--15\,cm depth. Total carbon includes organic and inorganic carbon. It is distinct from soil organic carbon and from carbon stock, which additionally requires soil mass, bulk density and depth information. Predictions neither replace laboratory analysis nor establish causal effects.
+
+\section{Dataset provenance and preparation}
+Mendeley Data version 3 supplies the original workbook, R script and environmental rasters under CC BY 4.0 \citep{dataset}. The workbook contains 987 observations, 15 original columns and an abbreviation sheet. All nine covariates are already tabulated; no raster extraction or synthetic observations are required. Laboratory total carbon (\code{TC1}) was measured by dry combustion, with oven-dry correction described in the source paper \citep{soilpaper}.
+
+The original sampling design supplies \textbf{888 calibration} observations and \textbf{99 independent evaluation} observations. Calibration uses conditioned Latin hypercube sampling with nearby additional locations; evaluation uses design-based stratified random sampling. The R script identifies calibration labels \code{Cal}/\code{Addi} and evaluation labels \code{Val}; case and whitespace normalization resolves their workbook variants. These partitions precede this project's cross-validation. Added sample identifiers and source-row indices provide traceability without changing measurements.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Verified environmental inputs. Units follow Table 1 of the original paper. The suffix \texttt{\_N} is retained as a source label and does not establish normalization.}\label{tab:features}
+\begin{tabularx}{\linewidth}{@{}lXl@{}}\toprule
+Source column & Quantity & Unit\\\midrule
+\code{DEM\_N} & Elevation & m\\
+\code{Slope\_d\_N} & Slope angle & degrees\\
+\code{SAGA\_WI\_N} & SAGA wetness index & dimensionless\\
+\code{Rainfal\_N} & Mean annual rainfall & mm/year\\
+\code{Temp\_N} & Annual average mean temperature & $^\circ$C\\
+\code{Temp\_Min\_N} & Annual average minimum temperature & $^\circ$C\\
+\code{Temp\_Max\_N} & Annual average maximum temperature & $^\circ$C\\
+\code{VPD\_N} & Vapour pressure deficit (source label) & kPa\\
+\code{Modis\_N} & MODIS enhanced vegetation index & dimensionless\\\bottomrule
+\end{tabularx}
+\end{table}
+
+The source describes VPD as ``vapour pressure deficient'' and references WorldClim; its precise derivation is not independently established. Neither the workbook nor the R script declares the X/Y coordinate reference system (CRS), and the supplied TIFF metadata has no readable CRS. No EPSG code, geographic transformation or physical block distance is inferred. Coordinates support grouping only and are excluded from prediction, together with identifiers, zone, split labels and pH.
+
+No missing cells or exact duplicate rows were found. Two calibration observations share coordinates and covariates but differ in carbon and pH; both remain in the same validation group. No coordinates overlap the original partitions. Statistical extremes are retained. Numeric schema and feature-order checks precede modelling. Median imputation is fitted only within training partitions, even though the current inputs are complete. Linear Regression additionally uses fold-local standardization; tree models do not. The target is neither transformed nor clipped.

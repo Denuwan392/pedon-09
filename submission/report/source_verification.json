@@ -1,0 +1,21 @@
+{
+  "verification_date": "2026-12-06",
+  "workflow_url": "https://github.com/Denuwan392/pedon-09/actions/runs/47645109214",
+  "workflow_conclusion": "success",
+  "deployed_source_commit": "e0962c789e7e4c2cf14a74686588a4d49550f4bd",
+  "run_started_at": "2026-12-06T11:49:55Z",
+  "run_updated_at": "2026-12-06T11:53:08Z",
+  "api_url": "https://pedon-09-api.victorioussand-63374a30.eastasia.azurecontainerapps.io",
+  "smoke_test": "passed: health, ready, model info, prediction, explanation",
+  "model_name": "ebm_interactions_3",
+  "model_version": "1.0.0",
+  "model_sha256": "31b939c58bb31f2fe5b60429d16c592c5f1b12eb6c417cf06d729d9d4598bb51",
+  "frontend_deployment_verified": false,
+  "references_crossref_dois": [
+    "10.1016/j.geodrs.2023.e00745",
+    "10.1145/2487575.2487579",
+    "10.1111/ecog.02881",
+    "10.1214/ss/1177013604",
+    "10.1214/aos/1013203451"
+  ]
+}

@@ -1,0 +1,30 @@
+\section{Results and discussion}
+\Cref{tab:results} separates calibration model-selection scores from untouched independent evaluation. MAE and RMSE are measured in percentage points of concentration; $R^2$ is dimensionless. Mean CV RMSE is the arithmetic mean of five fold scores, rather than pooled out-of-fold RMSE.
+\begin{table}[htbp]\centering\small
+\caption{Recorded performance. Independent evaluation uses the original 99 observations. ``Additive EBM'' denotes the additive configuration selected by calibration CV.}\label{tab:results}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+& Calibration CV &\multicolumn{3}{c}{Independent evaluation}\\
+\cmidrule(lr){2-2}\cmidrule(l){3-5}
+Model & RMSE (pp) & RMSE (pp) & MAE (pp) & $R^2$\\\midrule
+Dummy &1.6464&2.2138&1.2039&$-0.0119$\\
+Linear Regression &1.1228&1.4807&0.8578&0.5473\\
+Random Forest &1.1208&1.4201&0.8654&0.5836\\
+Initial EBM &1.0888&1.3741&\textbf{0.8509}&0.6102\\
+Additive EBM &1.1023&1.4787&0.8574&0.5486\\
+Selected EBM &\textbf{1.0681}&\textbf{1.3733}&0.8523&\textbf{0.6106}\\\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth]{comparison.pdf}
+\caption{Calibration and independent comparisons use distinct evaluation conditions. The selected EBM leads on RMSE in both; bar differences alone do not establish significance.}\label{fig:comparison}
+\end{figure}
+
+Selected EBM has the lowest independent RMSE among the evaluated configurations. Relative to the fixed forest, its reduction is $(1.420125-1.373278)/1.420125\times100\%=3.30\%$. Initial EBM is almost tied on RMSE and has slightly lower MAE. Unequal tuning budgets and the small differences preclude claims of generally or statistically superior EBM performance. The dummy result demonstrates that explaining only the calibration mean is inadequate on these evaluation observations.
+
+For the selected model, MSE is 1.8859\,pp$^2$, median absolute error is 0.5302\,pp and mean signed error (prediction minus observation) is $-0.0153$\,pp. Recorded approximate 95\% percentile intervals from 1,000 coordinate-block bootstrap replicates are [0.6459, 1.1639]\,pp for MAE and [0.8192, 2.0301]\,pp for RMSE. These condition on the fitted models, omit training uncertainty, and are not design-weighted. They are not individual prediction intervals or a paired significance test.
+
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth]{diagnostics.pdf}
+\caption{Selected EBM independent diagnostics. The dashed lines indicate perfect prediction (left) and zero error (right). Large negative errors at high concentrations remain despite near-zero aggregate signed error.}\label{fig:diagnostics}
+\end{figure}
+The eight evaluation samples with observed carbon at least 5\% have mean signed error $-2.3074$\,pp. The highest observation, 17.26\%, is predicted at 8.2602\%. These are post-evaluation diagnostics, not reasons for retuning against the same test set. The right-skewed calibration target and limited high-carbon coverage are plausible contributors, but this experiment does not establish their causal role in the error pattern.
+
+Recorded development-machine fitting time is approximately 0.40\,s and median single-row inference time 1.37\,ms for the selected candidate. These local measurements exclude network latency and startup. They are not Azure latency or throughput benchmarks.

@@ -1,0 +1,27 @@
+\section{Cloud deployment and MLOps}
+\subsection{Research artifacts and online inference}
+The research package separates acquisition, preprocessing, EDA, training, evaluation and explanation. Local MLflow records ten candidate runs (three baselines and seven EBMs), hyperparameters, seed, dataset checksums, CV metrics, final evaluation metrics and model artifacts. CSV/JSON results and manifests remain versioned independently of local tracking storage. Isolated reproduction output directories protect finalized experiments; a guard prevents retraining into a directory with completed independent evaluation. No models were retrained for this document revision.
+
+Production uses the frozen \code{ebm\_interactions\_3} pipeline, release \code{v1.0.0}, with input-schema version 1.0.0. The release manifest binds model identity, package versions and dataset hashes. Startup validates the SHA-256 of the serialized artifact against frozen selection and release metadata before declaring readiness. Hashes detect changed bytes; they do not prove scientific validity or cryptographic authorship. Public metadata exposes the model version and recorded evaluation results.
+
+\begin{figure}[H]\centering
+\input{figures/architecture.tex}
+\caption{Separate offline research and online deployment workflows. Dashed links indicate deployment identity and the frontend still under development. OIDC authenticates the GitHub deployment job to Azure; it does not authenticate end users of the current public prediction API.}\label{fig:architecture}
+\end{figure}
+
+The independent FastAPI service validates nine numeric environmental inputs, rejects malformed values, applies physical checks and reports out-of-range warnings. It loads the saved model once and serves predictions and native explanations without training. The Docker image packages Python 3.11, pinned serving dependencies and the model, runs as a non-root user, and is built for Linux AMD64. GitHub Container Registry (GHCR) stores commit-SHA tags and a moving \code{latest} tag; the image digest provides immutable content identification.
+
+\subsection{Continuous integration and deployment}
+GitHub Actions validates dependencies, artifact integrity, backend behaviour and a Docker smoke test. The last backend checkpoint comprises 25 passing automated tests, covering schema, preprocessing, inference, explanation reconstruction and application/API behaviour. Successful CI on \code{main} can trigger Azure deployment; manual dispatch is also supported. The deployment workflow runs pre-deployment tests, builds and pushes the image, authenticates with GitHub OpenID Connect (OIDC), and updates Azure Container Apps \citep{azureoidc,azureaca}.
+
+An Entra ID application and service principal use a federated credential for the GitHub \code{production} environment. Short-lived tokens remove the need for a permanent Azure client secret. The documented RBAC assignment scopes Contributor access to resource group \code{rg-pedon09}. This is deployment authorization; the public API smoke test succeeds without an end-user Entra token. The report does not claim authenticated inference access.
+
+The completed service \code{pedon-09-api} runs in environment \code{pedon09-env}, \textbf{East Asia}, on the Consumption plan. The workflow configures 0.5 vCPU, 1 GiB memory and zero to two replicas. Scale-to-zero permits cold starts. These configuration values do not establish cost, uptime or load-test performance. Older Southeast Asia and Cloud Run examples are historical plans, not the verified deployment target.
+
+\subsection{Deployment evidence and operational limits}
+The supplied GitHub Actions run \href{https://github.com/Denuwan392/pedon-09/actions/runs/47645109214}{47645109214} completed successfully at source commit \code{e0962c7}. Its run timestamps span 3 minutes 13 seconds; that is a workflow interval, not inference latency. The successful steps include OIDC login, container deployment and HTTPS smoke testing. A fresh public smoke test during document verification passed \code{/health}, \code{/ready}, \code{/model/info}, \code{/predict} and \code{/explain}; SL-0001 returned 3.187648\% and reconstructed correctly. API documentation is available at \href{\ApiUrl/docs}{the live Swagger interface}. The service URL is:
+\begin{center}\small\url{https://pedon-09-api.victorioussand-63374a30.eastasia.azurecontainerapps.io}\end{center}
+
+Structured JSON application logs record request identifiers, model version, endpoint, success/error status, duration and out-of-distribution warnings. Azure Log Analytics supports operational inspection. These logs do not measure predictive accuracy without new laboratory targets; automatic drift detection, continuous training and production accuracy monitoring are not implemented. \FrontendStatus\ The existing Streamlit interface remains a research demonstration option.
+
+Three implementation challenges illustrate the role of validation. An incorrect reference-prediction fixture failed Docker CI and was corrected to the frozen model's value. Student-subscription regional restrictions required a supported region. An OIDC federated-subject mismatch prevented authentication until the subject matched the GitHub production environment. The subsequently successful run validates the corrected delivery path. These troubleshooting causes follow the supplied deployment history; they are not additional model experiments.
